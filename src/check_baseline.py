@@ -1,0 +1,40 @@
+"""结案审计：凡是写了「关闭/判死/作废」的结论，必须写明 baseline = <对象>:<口径>。
+
+为什么要有：2026-12-06 一天内三次「分母错」——
+  525 说「差 4 个 CCX」，526 说「差 29%」，两次都拿错了基线；
+  491 的 ×2 也是同类。
+铁律：结论可以不成立，但必须写清和谁比、什么口径。
+
+用法：
+  python3 src/check_baseline.py            # 扫最近 60 篇
+  python3 src/check_baseline.py 30         # 扫最近 30 篇
+"""
+import re
+import sys
+from pathlib import Path
+
+DOCS = Path(__file__).resolve().parent.parent / 'docs'
+VERDICT = re.compile(r'(关闭|关掉|判死|作废|可以关|这条线.*关)')
+BASELINE = re.compile(r'baseline\s*[=:：]\s*\S+', re.I)
+
+
+def main():
+    limit = int(sys.argv[1]) if len(sys.argv) > 1 else 60
+    files = sorted(DOCS.glob('[0-9][0-9][0-9]_*.md'))[-limit:]
+    bad = []
+    for f in files:
+        txt = f.read_text(encoding='utf-8', errors='replace')
+        if not VERDICT.search(txt):
+            continue
+        if BASELINE.search(txt):
+            continue
+        hit = VERDICT.search(txt)
+        line = txt[:hit.start()].count('\n') + 1
+        bad.append((f.name, line, hit.group(1)))
+    print(f'扫了 {len(files)} 篇，有结论但缺 baseline 的 {len(bad)} 篇')
+    for name, ln, kw in bad[:15]:
+        print(f'  {name}  第{ln}行 含「{kw}」')
+
+
+if __name__ == '__main__':
+    main()
