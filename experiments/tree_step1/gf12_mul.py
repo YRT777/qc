@@ -17,9 +17,9 @@ KICK = '/Users/yurentao/Documents/分析/kaggle/QC/data/raw/public_parts/mrmeows
 if KICK not in sys.path:
     sys.path.insert(0, KICK)
 
-POLY12 = 0x10EB          # x^12 + x^7 + x^6 + x^5 + x^3 + x + 1
+POLY12 = 0x1053          # x^12 + x^6 + x^4 + x + 1（官方 km.GF2Field(12) 默认）
 MASK = (1 << 12) - 1
-FEEDBACK = (7, 6, 5, 3, 1, 0)   # x^12 = x^7 + x^6 + x^5 + x^3 + x + 1
+FEEDBACK = (6, 4, 1, 0)          # x^12 = x^6 + x^4 + x + 1
 
 
 def gf12_mul_ref(a: int, b: int) -> int:
@@ -39,6 +39,8 @@ class Builder:
         self.next = n_init
         self.ops = []          # ('CCX', c1, c2, t) | ('CX', c, t) | ('HMR', q, bit)
         self.live = []
+        self.last_tof = {}
+        self.nbits = 0
         self.peak = n_init
 
     def alloc(self):
@@ -50,12 +52,20 @@ class Builder:
         return w
 
     def free(self, w):
-        # CCX 要求 t=0，所以必须先 HMR 清零（0 T）才能复用
-        self.ops.append(('HMR', w, 0))
+        # CCX 要求 t=0，先 HMR 清零（0 T）再复用。
+        # 2026-12-06 修：HMR 是 X 基测量，会把 (-1)^{m·c1·c2} 踢回控制位，
+        # 必须紧跟一条 CZ c1 c2 if b 才等价于「反算」。不补就是错的（叠加态下）。
+        bit = self.nbits
+        self.nbits += 1
+        self.ops.append(('HMR', w, bit))
+        if w in self.last_tof:
+            c1, c2 = self.last_tof.pop(w)
+            self.ops.append(('CZIF', c1, c2, bit))
         self.live.append(w)
 
     def ccx(self, c1, c2, t):
         self.ops.append(('CCX', c1, c2, t))
+        self.last_tof[t] = (c1, c2)
 
     def cx(self, c, t):
         self.ops.append(('CX', c, t))
@@ -165,6 +175,8 @@ if __name__ == '__main__':
                 lines.append(f'CCX q{op[1]} q{op[2]} q{op[3]}')
             elif op[0] == 'CX':
                 lines.append(f'CX q{op[1]} q{op[2]}')
+            elif op[0] == 'CZIF':
+                lines.append(f'CZ q{op[1]} q{op[2]} if b{op[3]}')
             else:
                 lines.append(f'HMR q{op[1]} b0')
         circ = km.Circuit('\n'.join(lines))
