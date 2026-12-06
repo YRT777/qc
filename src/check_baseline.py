@@ -15,6 +15,8 @@ from pathlib import Path
 
 DOCS = Path(__file__).resolve().parent.parent / 'docs'
 VERDICT = re.compile(r'(关闭|关掉|判死|作废|可以关|这条线.*关)')
+# 比较句才是分母错发生的地方：写了「差 X%」「X 倍」「省 X%」就必须交代和谁比
+COMPARE = re.compile(r'(差\s*\d|省\s*\d|\d+(?:\.\d+)?\s*[%×倍])')
 BASELINE = re.compile(r'baseline\s*[=:：]\s*\S+', re.I)
 
 
@@ -24,11 +26,11 @@ def main():
     bad = []
     for f in files:
         txt = f.read_text(encoding='utf-8', errors='replace')
-        if not VERDICT.search(txt):
+        hit = VERDICT.search(txt) or COMPARE.search(txt)
+        if not hit:
             continue
         if BASELINE.search(txt):
             continue
-        hit = VERDICT.search(txt)
         line = txt[:hit.start()].count('\n') + 1
         bad.append((f.name, line, hit.group(1)))
     print(f'扫了 {len(files)} 篇，有结论但缺 baseline 的 {len(bad)} 篇')
