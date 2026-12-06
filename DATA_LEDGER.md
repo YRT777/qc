@@ -107,13 +107,17 @@
 
 ## 五、我们自研的资产（真代码）
 
-| 文件 | 指标 | 状态 |
+| 文件（路径前缀 `experiments/tree_step1/`） | 指标 | 状态 |
 |---|---|---|
 | `gf12_mul.py` | T=81, Q=104, 真值 69/69 | ✅ |
 | `gf12_mul_compact.py` | T=81, Q=94（额外 58）, 真值 66/66 | ✅ |
 | `gf12_inv_itoh.py` | T=405（省 50%） | ✅ |
 | `counter_add2.py` | T=5（L += C） | ✅ |
 | `comparator2.py` | T=13（2L<=r），2520/2520 | ✅ |
+
+**⚠️ 2026-12-06 补：前五项的路径前缀是 `experiments/tree_step1/`，不在 `src/thc/`，也不在 `build_own/`。**
+**⇒ 之前的台账只写文件名没写路径，导致下一个会话在 thc/build_own 里找不到，误判成丢了（D9 的事故同型）。**
+**⇒ 同目录还有 gf12_inv.py / gf12_inv2.py / gf12_karatsuba_* / gf12_opt_q.py / counter_add.py / comparator.py 等。**
 | `trace_kmb.py` | 45 秒跑 5800 万 op | ✅ |
 | `rewrite_search.py` | 9 个 CX（0 T），P2/P3 零 | ✅ |
 | `locate_rotations.py` | 定位 41 rotation（48 个 Z_POW） | ✅ |
