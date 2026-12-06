@@ -31,19 +31,30 @@ class BitAlloc:
     def next(self):
         v=self.n; self.n+=1; return f'b{v}'
 
-def mul4_cond(a,b,c,t,ctrl,ba):
-    """c ^= a*b，条件 ctrl（量子）。用「每门 CCX ctrl ... 临时 + CX」"""
-    L=[]
+def mul4_cond(a, b, c, t, ctrl, ba):
+    """c ^= (ctrl·b)·a（无进位乘），条件 ctrl 是量子位。
+
+    修法（2026-12-06）：先把条件吸进操作数，再无条件累加；HMR 逆序 + CZ 前馈。
+      ① t[i] = ctrl & b[i]            4 个 CCX
+      ② c[i+j] ^= t[i] & a[j]        16 个 CCX
+      ③ 逆序 HMR t[i]，每条后跟 CZ ctrl b[i] if b  —— 清相位反冲，CZ 免费
+    总 20 CCX，原方案 32 ⇒ 省 37.5%。
+
+    为什么要 CZ：X 基测量会把 (-1)^{m·ctrl·b_i} 踢回两个控制位，不补就是错的。
+    为什么逆序：先测 t[i]（较早的那层），再测上层，修正项才对得上；反了就要 CCZ。
+    """
+    L = []
+    for i in range(4):
+        L.append(f'CCX {ctrl} {b[i]} {t[i]}')
     for i in range(4):
         for j in range(4):
-            # t2 = ctrl & b[i]
-            L.append(f'CCX {ctrl} {b[i]} {t[6]}')
-            # t3 = t2 & a[j]
-            L.append(f'CCX {t[6]} {a[j]} {t[7]}')
-            L.append(f'CX {t[7]} {t[i+j]}')
-            L.append(f'HMR {t[6]} {ba.next()}')
-            L.append(f'HMR {t[7]} {ba.next()}')
+            L.append(f'CCX {t[i]} {a[j]} {c[i+j]}')
+    for i in reversed(range(4)):
+        bb = ba.next()
+        L.append(f'HMR {t[i]} {bb}')
+        L.append(f'CZ {ctrl} {b[i]} if {bb}')
     return L
+
 
 if __name__ == '__main__':
     print('⚠️ 设计问题：')
