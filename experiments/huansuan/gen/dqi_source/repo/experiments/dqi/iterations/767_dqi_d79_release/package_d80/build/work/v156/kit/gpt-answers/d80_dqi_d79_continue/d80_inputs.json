@@ -1,0 +1,19 @@
+{
+  "inherited_manifest": "input_manifest.json",
+  "D79_head": "132dc214a422175df04ae001aa13379208e8990e",
+  "brief_commit": "32dcc2a3af",
+  "current_uploaded_inputs": [
+    {
+      "path": "/workspace/scratch/941f2c78eb2d/project_sources/01-dqi_kit_v2.tar.gz",
+      "bytes": 10860730,
+      "sha256": "e922a0aa585ff8053a83a5153924963cc969b711a964874bd6ed7611a2cb3d18"
+    },
+    {
+      "path": "/workspace/scratch/941f2c78eb2d/project_sources/02-dqi_v143.kmb.gz",
+      "bytes": 51666828,
+      "sha256": "f793f5e7529fe33be1b67f09ed399fca17ca66f4facfa9c502ba8ff88d324420"
+    }
+  ],
+  "required_input_gaps": [],
+  "historical_unused_missing_inputs": "The unavailable_leader_inputs list in the inherited D79 manifest is not required by the D80 builder; compiled file A is never a build input."
+}

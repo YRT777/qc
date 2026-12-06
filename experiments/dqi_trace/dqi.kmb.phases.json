@@ -1,0 +1,31 @@
+{
+  "total_static_toffoli_like": 395659,
+  "outer": {
+    "extract": 59169,
+    "synthesis": 31635,
+    "convert": 60687,
+    "scan": 44275,
+    "unconvert": 62558,
+    "unsynthesis": 40447,
+    "unextract": 96888
+  },
+  "inner": {
+    "inverse24 norm": 966,
+    "inverse12 norm": 2445,
+    "inverse12 scalar": 2934,
+    "inverse12 products": 4075,
+    "inverse24 products": 1610,
+    "multiply v": 594,
+    "extract": 54549,
+    "synthesis": 31519,
+    "convert": 54221,
+    "aligned_route": 6240,
+    "full_head_product": 1008,
+    "scan": 44275,
+    "unconvert": 55678,
+    "head_phase": 126,
+    "head_pivot": 288,
+    "unsynthesis": 38359,
+    "unextract": 96772
+  }
+}

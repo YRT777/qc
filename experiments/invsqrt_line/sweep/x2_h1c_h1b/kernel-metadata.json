@@ -1,0 +1,15 @@
+{
+ "id": "rogersjohnson/qcc-isr-x2-h1c-h1b",
+ "title": "qcc isr x2_h1c_h1b",
+ "code_file": "build_sweep.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": false,
+ "dataset_sources": [
+  "dziyanavalenta/q2026-v155-isr-generator"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}

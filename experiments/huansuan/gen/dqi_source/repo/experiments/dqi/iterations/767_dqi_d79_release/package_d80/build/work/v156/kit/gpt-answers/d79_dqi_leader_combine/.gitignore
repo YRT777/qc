@@ -1,0 +1,10 @@
+inputs/
+work/
+bin/
+__pycache__/
+*.kmb
+*.kmx
+*.ops
+*.b64
+*.xz
+*.pkl

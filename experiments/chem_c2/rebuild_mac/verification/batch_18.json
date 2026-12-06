@@ -1,0 +1,21 @@
+{
+  "batch": 18,
+  "T": 275,
+  "Q": 128,
+  "sha256": "4707667c903b838a61f527af792d0de2022582f1d19ec33a09634f3ec45e85f5",
+  "byte_identical": true,
+  "proof": {
+    "status": "PASS",
+    "all_addresses": 1366,
+    "arbitrary_target_bits": 32,
+    "all_target_assignments": "2^32",
+    "independent_HMR_outcomes": 89,
+    "all_HMR_assignments": "2^89",
+    "zero_phase_for_every_outcome": true,
+    "all_scratch_zero": true,
+    "CCX_unconditional": true,
+    "CCX": 275,
+    "Q": 128
+  },
+  "native_targets_per_address": 1
+}

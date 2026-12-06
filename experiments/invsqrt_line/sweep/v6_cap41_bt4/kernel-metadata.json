@@ -1,0 +1,15 @@
+{
+ "id": "rogersjohnson/qcc-isr-v6-cap41-bt4",
+ "title": "qcc isr v6_cap41_bt4",
+ "code_file": "build_sweep.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": false,
+ "dataset_sources": [
+  "dziyanavalenta/q2026-v155-isr-generator"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}

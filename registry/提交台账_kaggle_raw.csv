@@ -1,0 +1,28 @@
+# 本文件是 Kaggle API 原始输出的存档，不要手改。
+# 生成命令：~/miniforge3/bin/kaggle competitions submissions google-verifiable-quantum-circuit-compilation -v
+# 生成时间（北京）：2026-11-08 10:30:47
+# ⚠️ date 列是 UTC，北京时间 = UTC + 8
+#
+fileName,date,description,status,publicScore,privateScore
+submission.zip,2026-11-08 01:49:54.570000,v19: invsqrt 95492.92 (ozertuu 25-136) + v18 dqi 892q + v18 chem,SubmissionStatus.COMPLETE,25.13613,
+submission.zip,2026-11-07 02:19:26.637000,"v18: heliosli qcc-circuits-live (24.9414, Apache-2.0)",SubmissionStatus.COMPLETE,24.94143,
+submission.zip,2026-11-06 00:38:48.083000,v17: full 24.84 portfolio (Syed dqi 395679 + invsqrt + chem 302.20M),SubmissionStatus.COMPLETE,24.94081,
+submission.zip,2026-11-06 00:29:18.433000,v16: chem 302.20M (full-xor no-borrowed-bits) + invsqrt 97921 + dqi 3.75335e11,SubmissionStatus.COMPLETE,24.84309,
+submission.zip,2026-11-05 13:51:14.810000,v15: chem 304.30M (pi-gauge loaders + refit weights) + invsqrt 97921 + dqi 3.75335e11,SubmissionStatus.COMPLETE,24.78574,
+submission.zip,2026-11-05 00:23:05.653000,v14: chem 307.61M (v41 portfolio T=15321) + invsqrt 97921 + dqi 3.75335e11,SubmissionStatus.COMPLETE,24.69657,
+submission.zip,2026-11-04 15:20:22.417000,v13: invsqrt 97921 (somejoint v33+forcebits) + dqi 3.75335e11 (syed891) + chem 311.47M (somejoint refit 4c2fe44e),SubmissionStatus.COMPLETE,24.59414,
+submission.zip,2026-11-04 14:22:19.847000,v12 best public: invsqrt 21.20 (LeoTang) + dqi 65.11 (Syed891) + chem 10.74 (heliosli),SubmissionStatus.COMPLETE,24.56328,
+submission.zip,2026-11-03 17:04:45.700000,v11 syed three parts: invsqrt 21.03 + dqi 77.56 + chem 10.70,SubmissionStatus.COMPLETE,24.46793,
+submission.zip,2026-11-03 16:26:22.250000,channel test 2,SubmissionStatus.COMPLETE,23.91003,
+submission.zip,2026-11-03 16:22:29.443000,test channel,SubmissionStatus.COMPLETE,23.91003,
+submission.zip,2026-11-02 11:27:57.617000,v10 busyaprime 23.91: invsqrt 20.650 + dqi 64.466 (892Q exact rewrites) + chem 10.268 (Lera 9/143/40),SubmissionStatus.COMPLETE,23.91003,
+submission.zip,2026-10-31 15:42:36.660000,"v09 ahmed v17: invsqrt 20.650 + dqi 61.364 (F3 flag spill) + chem 10.066 (marculera 9/143/43), GM 23.365",SubmissionStatus.COMPLETE,23.36477,
+submission.zip,2026-10-31 14:54:59.447000,v08 heliosli v31: invsqrt 20.65 (bce2948) + dqi 888Q (25db915) + chem lambda 286.42,SubmissionStatus.COMPLETE,23.26519,
+submission.zip,2026-10-31 14:27:19.700000,"v07 invsqrt 20.65 (Ehan Mallick, 62Q/1495T) + dqi 61.205 + chem 9.934, GM 23.242",SubmissionStatus.COMPLETE,23.24247,
+submission.zip,2026-10-31 02:40:52.217000,"v06 heliosli full package: invsqrt 20.625 / dqi 61.205 / chem 9.934, GM 23.233",SubmissionStatus.COMPLETE,23.23292,
+submission.zip,2026-10-31 02:34:43.127000,"v05 yoyobar 62Q package: invsqrt 20.625 / dqi 60.448 / chem 9.933, GM 23.136",SubmissionStatus.COMPLETE,23.17116,
+submission.zip,2026-10-30 00:33:54.647000,"v04 chem 9.90 (alexchilton x0, 430Q/16266T) + dqi 59.57 + invsqrt 63Q",SubmissionStatus.COMPLETE,22.85885,
+submission.zip,2026-10-30 00:25:48.027000,"v03 dqi from hengck23 iter014 (889Q, 59.57), invsqrt+chem unchanged",SubmissionStatus.COMPLETE,22.84963,
+submission.zip,2026-10-29 14:40:21.167000,"v02 heliosli 22.80 combo, 895Q dqi decoder",SubmissionStatus.COMPLETE,22.80578,
+submission.zip,2026-10-29 11:19:20.383000,"v01 public portfolio combo, all files hash-verified (busyaprime V8 sub_020c)",SubmissionStatus.COMPLETE,22.72431,
+submission.zip,2026-10-29 10:19:51.107000,"v00 official baseline as-is, pipeline verification",SubmissionStatus.COMPLETE,1.00000,

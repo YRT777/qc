@@ -1,0 +1,23 @@
+{
+ "task": "dqi",
+ "release": "v156",
+ "candidate": "dqi/767_dqi_d79_release/release_d80",
+ "package": "repo/experiments/dqi/iterations/767_dqi_d79_release/package_d80",
+ "seconds": 3.0,
+ "command": [
+  "build_only.py",
+  "v156"
+ ],
+ "returncode": 1,
+ "python": "3.10.9",
+ "numpy": "1.26.4",
+ "NPY_DISABLE_CPU_FEATURES": "",
+ "members": {
+  "dqi.kmb": {
+   "sha256": null,
+   "expected": "1abd01dedaeaad13194426261b221691268e7b88b53c5817eaf8e8d45c5e2912",
+   "match": false
+  }
+ },
+ "all_match": false
+}

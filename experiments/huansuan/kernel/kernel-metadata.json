@@ -1,0 +1,13 @@
+{
+  "id": "rogersjohnson/qcc-build-dqi-v156",
+  "title": "qcc build dqi v156",
+  "code_file": "build_dqi_v156.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": ["dziyanavalenta/q2026-v156-dqi-generator"],
+  "competition_sources": [],
+  "kernel_sources": []
+}

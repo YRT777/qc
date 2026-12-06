@@ -1,0 +1,38 @@
+# 数据与二进制（体积大、可再生、不该进版本库）
+data/
+submissions/
+logs/
+.jaxgraft/
+.venv_jax/
+experiments/env_*/
+experiments/pylibs/
+kaggle_push/
+*.zip
+*.kmb
+*.kmx
+*.npz
+*.npy
+*.fcidump
+*.packed.npz
+*.pdf
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# 系统与编辑器
+.DS_Store
+.ipynb_checkpoints/
+
+# 本地凭证
+.env
+*.pem
+*.key
+
+# 大体量日志与编译产物
+*.jsonl
+*.so
+*.dylib
+*.a
+experiments/p6_sym/defuse2.jsonl

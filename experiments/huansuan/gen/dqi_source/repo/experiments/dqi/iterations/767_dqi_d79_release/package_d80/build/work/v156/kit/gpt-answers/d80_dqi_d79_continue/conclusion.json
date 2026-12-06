@@ -1,0 +1,225 @@
+{
+  "task": "DQI",
+  "chat": "D80",
+  "status": "ready_for_review",
+  "outcome": "verified_improvement",
+  "result": {
+    "trial": "d80_006_virtual_compact",
+    "mode": "transpose11_scalar_leaf_loan_compact",
+    "raw_sha256": "1abd01dedaeaad13194426261b221691268e7b88b53c5817eaf8e8d45c5e2912",
+    "native": {
+      "kmb": "/workspace/q/gpt-answers/d80_dqi_d79_continue/work/trials/d80_006_virtual_compact/candidate.kmb",
+      "Q": 890,
+      "T_static": 360498,
+      "shots": 4096,
+      "value_failures": 0,
+      "phase_failures": 0,
+      "mean_T": 359300.734,
+      "screen_cost_at_zero_failures": 339035243514,
+      "seconds": 5.3,
+      "note": "own shots and coins; not a verification, selects nothing"
+    },
+    "comparator": {
+      "trial": "D79 trial010",
+      "Q": 890,
+      "mean_T": 359813.468,
+      "raw_sha256": "8e0bcf4622c2866b7046ffb5c0ae6a234eb0a8fc4ce2e5f3de8103e7ad681b4e"
+    },
+    "diagnostic": {
+      "mean_T_saved": 512.7339999999967,
+      "complete_cost_ratio": 0.9985750005333318,
+      "common_R": 1.1912604648115832,
+      "common_R_bill": 339035243514,
+      "baseline_common_R_bill": 339519057991,
+      "common_R_bill_saved": 483814477,
+      "local_reference_contribution_delta": 0.0019777988904179367,
+      "brief_approximate_total_delta": 0.013857675675675587
+    },
+    "passes": true,
+    "fits": {
+      "backbone": {
+        "raw_sha256": "1abd01dedaeaad13194426261b221691268e7b88b53c5817eaf8e8d45c5e2912",
+        "T_static": 360498,
+        "retention": {
+          "duplicate_pairs": 3510,
+          "pairs_considered": 3510,
+          "hosted": 116,
+          "hops": 0,
+          "on_extra": 0,
+          "extra_qubits": 0,
+          "toffolis_saved": 116,
+          "new_bits": 116
+        },
+        "peak_ram_gib": 1.26507568359375
+      },
+      "final": {
+        "raw_sha256": "1abd01dedaeaad13194426261b221691268e7b88b53c5817eaf8e8d45c5e2912",
+        "T_static": 360498,
+        "retention": {
+          "duplicate_pairs": 3394,
+          "pairs_considered": 3394,
+          "hosted": 0,
+          "hops": 0,
+          "on_extra": 0,
+          "extra_qubits": 0,
+          "toffolis_saved": 0,
+          "new_bits": 0
+        },
+        "peak_ram_gib": 1.2828330993652344
+      }
+    },
+    "scope": "Complete source build and both inherited fits; own 4096-shot native diagnostic; no official result, R measurement, packaging or submission"
+  },
+  "result_path": "gpt-answers/d80_dqi_d79_continue/report.md",
+  "reproduction_path": "gpt-answers/d80_dqi_d79_continue/REPRODUCE.md",
+  "stopping_reason": "practical chat working-length boundary after continuing past trial005 to checked trial006",
+  "next_construction": "complete fixed-seed all-column noncompact border build to test fit interaction; then explicit paired n=8/7 payload ABI",
+  "retention": [
+    {
+      "artifact_id": "work/trials/d80_005_virtual_borders/candidate.kmb",
+      "role": "fallback",
+      "reason": "earlier complete checked D80 fallback"
+    },
+    {
+      "artifact_id": "work/trials/d80_005_virtual_borders/cache/final/dqi.kmb.xz",
+      "role": "fallback",
+      "reason": "earlier complete checked D80 fallback; lossless compressed primary"
+    },
+    {
+      "artifact_id": "work/trials/d80_005_virtual_borders/cache/backbone/retention_inputs.pkl",
+      "role": "reusable_fit",
+      "reason": "unchanged inherited fit state at fixed seed20261112"
+    },
+    {
+      "artifact_id": "work/trials/d80_005_virtual_borders/cache/backbone/retention_plan.pkl",
+      "role": "reusable_fit",
+      "reason": "unchanged inherited fit state at fixed seed20261112"
+    },
+    {
+      "artifact_id": "work/trials/d80_005_virtual_borders/cache/final/retention_inputs.pkl",
+      "role": "reusable_fit",
+      "reason": "unchanged inherited fit state at fixed seed20261112"
+    },
+    {
+      "artifact_id": "work/trials/d80_005_virtual_borders/cache/final/retention_plan.pkl",
+      "role": "reusable_fit",
+      "reason": "unchanged inherited fit state at fixed seed20261112"
+    },
+    {
+      "artifact_id": "work/trials/d80_002_combined_lowmem/candidate.kmb",
+      "role": "fallback",
+      "reason": "earlier complete checked D80 fallback"
+    },
+    {
+      "artifact_id": "work/trials/d80_002_combined_lowmem/cache/final/dqi.kmb.xz",
+      "role": "fallback",
+      "reason": "earlier complete checked D80 fallback; lossless compressed primary"
+    },
+    {
+      "artifact_id": "work/trials/d80_002_combined_lowmem/cache/backbone/retention_inputs.pkl",
+      "role": "reusable_fit",
+      "reason": "unchanged inherited fit state at fixed seed20261112"
+    },
+    {
+      "artifact_id": "work/trials/d80_002_combined_lowmem/cache/backbone/retention_plan.pkl",
+      "role": "reusable_fit",
+      "reason": "unchanged inherited fit state at fixed seed20261112"
+    },
+    {
+      "artifact_id": "work/trials/d80_002_combined_lowmem/cache/final/retention_inputs.pkl",
+      "role": "reusable_fit",
+      "reason": "unchanged inherited fit state at fixed seed20261112"
+    },
+    {
+      "artifact_id": "work/trials/d80_002_combined_lowmem/cache/final/retention_plan.pkl",
+      "role": "reusable_fit",
+      "reason": "unchanged inherited fit state at fixed seed20261112"
+    },
+    {
+      "artifact_id": "work/trials/d80_006_virtual_compact/candidate.kmb",
+      "role": "candidate",
+      "reason": "best complete checked D80 result"
+    },
+    {
+      "artifact_id": "work/trials/d80_006_virtual_compact/cache/final/dqi.kmb.xz",
+      "role": "candidate",
+      "reason": "best complete checked D80 result; lossless compressed primary"
+    },
+    {
+      "artifact_id": "work/trials/d80_006_virtual_compact/cache/backbone/retention_inputs.pkl",
+      "role": "reusable_fit",
+      "reason": "unchanged inherited fit state at fixed seed20261112"
+    },
+    {
+      "artifact_id": "work/trials/d80_006_virtual_compact/cache/backbone/retention_plan.pkl",
+      "role": "reusable_fit",
+      "reason": "unchanged inherited fit state at fixed seed20261112"
+    },
+    {
+      "artifact_id": "work/trials/d80_006_virtual_compact/cache/final/retention_inputs.pkl",
+      "role": "reusable_fit",
+      "reason": "unchanged inherited fit state at fixed seed20261112"
+    },
+    {
+      "artifact_id": "work/trials/d80_006_virtual_compact/cache/final/retention_plan.pkl",
+      "role": "reusable_fit",
+      "reason": "unchanged inherited fit state at fixed seed20261112"
+    },
+    {
+      "artifact_id": "work/trials/d80_006_virtual_compact/cache/backbone/dqi.kmb.xz",
+      "role": "continuation",
+      "reason": "self-generated best-build checkpoint for exact continuation"
+    },
+    {
+      "artifact_id": "work/trials/d80_006_virtual_compact/cache/backbone/initial.kmb.xz",
+      "role": "continuation",
+      "reason": "self-generated best-build checkpoint for exact continuation"
+    },
+    {
+      "artifact_id": "inputs/leader_dqi_gen_2026-11-20.zip",
+      "role": "accepted_input",
+      "reason": "leader"
+    },
+    {
+      "artifact_id": "inputs/builder580.zip",
+      "role": "accepted_input",
+      "reason": "builder580"
+    },
+    {
+      "artifact_id": "inputs/atakan_release.zip",
+      "role": "accepted_input",
+      "reason": "atakan_transport"
+    },
+    {
+      "artifact_id": "inputs/pinned_sources/conditional_flag.py",
+      "role": "accepted_input",
+      "reason": "frozen_v150_source"
+    },
+    {
+      "artifact_id": "inputs/pinned_sources/fused_division.py",
+      "role": "accepted_input",
+      "reason": "frozen_v150_source"
+    },
+    {
+      "artifact_id": "inputs/pinned_sources/phase_source_v677r2a.py",
+      "role": "accepted_input",
+      "reason": "frozen_v150_source"
+    },
+    {
+      "artifact_id": "inputs/pinned_sources/selector_701.py",
+      "role": "accepted_input",
+      "reason": "frozen_v150_source"
+    }
+  ],
+  "precision": "native mean T is the prescribed checker output rounded to0.001; all bill and total estimates are diagnostic",
+  "official_runs": 0,
+  "workers_launched": 0,
+  "packaging": false,
+  "submissions": false,
+  "source_delivery_gaps": [
+    "The full tracking CLI is absent; inherited reviewed stand-in records local plans/events.",
+    "Large payloads and fit states remain in the owned workspace; Git holds source/text and their hash manifest.",
+    "A second fresh matching full build, independent source audit and official confirmation are not claimed."
+  ],
+  "updated_utc": "2026-11-20T20:03:51.326922+00:00"
+}

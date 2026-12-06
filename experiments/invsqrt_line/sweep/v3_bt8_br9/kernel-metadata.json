@@ -1,0 +1,15 @@
+{
+ "id": "rogersjohnson/qcc-isr-v3-bt8-br9",
+ "title": "qcc isr v3_bt8_br9",
+ "code_file": "build_sweep.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": false,
+ "dataset_sources": [
+  "dziyanavalenta/q2026-v155-isr-generator"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}

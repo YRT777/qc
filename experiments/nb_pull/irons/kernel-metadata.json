@@ -1,0 +1,19 @@
+{
+  "id": "derrickirons/invsqrt-precision-trimming-a-verifiable-quantum",
+  "id_no": 145319731,
+  "title": "invsqrt \u2014 Precision Trimming a Verifiable Quantum ",
+  "code_file": "invsqrt-precision-trimming-a-verifiable-quantum.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "google-verifiable-quantum-circuit-compilation"
+  ],
+  "model_sources": []
+}

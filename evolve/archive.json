@@ -1,0 +1,16 @@
+[
+ {
+  "gen": 0,
+  "cost": 16218.0,
+  "err": 0.0,
+  "file": "/Users/yurentao/Documents/\u5206\u6790/kaggle/QC/evolve/genome_seed.py"
+ },
+ {
+  "gen": 1,
+  "cost": 16281.599999999999,
+  "err": 0.5,
+  "dirty": 0,
+  "file": "/Users/yurentao/Documents/\u5206\u6790/kaggle/QC/evolve/cand_g1.py",
+  "ok": false
+ }
+]

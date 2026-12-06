@@ -1,0 +1,15 @@
+{
+ "id": "rogersjohnson/qcc-isr-w4-m5-cap38",
+ "title": "qcc isr w4_m5_cap38",
+ "code_file": "build_sweep.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": false,
+ "dataset_sources": [
+  "dziyanavalenta/q2026-v155-isr-generator"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}

@@ -1,0 +1,15 @@
+{
+ "id": "rogersjohnson/qcc-isr-v5b-cap40-bt5",
+ "title": "qcc isr v5b_cap40_bt5",
+ "code_file": "build_sweep.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": false,
+ "dataset_sources": [
+  "dziyanavalenta/q2026-v155-isr-generator"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}

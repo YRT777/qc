@@ -1,0 +1,19 @@
+{
+ "task": "dqi",
+ "candidate_id": "dqi/767_dqi_d79_release/release_d80",
+ "official_evidence": "experiments/dqi/iterations/767_dqi_d79_release/officials/OFFICIALS_d80.txt",
+ "credits": ["Syed Asad Ali, VQCC Own-Circuit Portfolio v12 DQI builder (Apache-2.0)",
+             "Areeb Ali, public notebook version 8 (retained products)",
+             "Ertuğrul Özer, extractor cutoff",
+             "Atakan Aldemir and co-credited authors, qcc-c44-five-helper-release-sources (Apache-2.0)",
+             "Team ThemBones (Danish Ali), published DQI generator modules (Apache-2.0)",
+             "Quantum 2026 DQI generator line (later stages)"],
+ "run": {
+  "cwd": "build",
+  "argv": ["build_only.py", "{name}"],
+  "env": {"Q2026_ROOT": "{repo}"},
+  "outputs": {"dqi.kmb": "build/out/{name}/dqi.kmb"},
+  "generated": ["build/out", "build/work", "build/__pycache__"]
+ },
+ "payload_sha256": {"dqi.kmb": "1abd01dedaeaad13194426261b221691268e7b88b53c5817eaf8e8d45c5e2912"}
+}

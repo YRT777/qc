@@ -1,0 +1,86 @@
+{
+  "_note": "每日扫包去重台账。每次巡检把『实际下载并验证过』的包写进来；只列过、没验证的包记 status=listed。分数一律来自本地官方 verifier。时间一律北京时间。",
+  "_baseline_2026-11-22": {
+    "version": "v36",
+    "combo_lb": 32.81093,
+    "invsqrt": 60955.32,
+    "dqi": 309313779988.0,
+    "chem": 254451362.5
+  },
+  "packages": {
+    "rithvikredrouthu/qcc-milestone-set": {
+      "first_seen": "2026-11-22",
+      "status": "verified",
+      "note": "v36 的 invsqrt + dqi 来源",
+      "scores": {"invsqrt": 60955.32, "dqi": 309313779988.0}
+    },
+    "rupam2020/qcc-no-bodies-milestone": {
+      "first_seen": "2026-11-22",
+      "status": "verified",
+      "note": "v36 的 chem 来源",
+      "scores": {"chem": 254451362.5}
+    },
+    "asteriospanoras/qcc-circuit-atlas": {
+      "first_seen": "2026-11-22",
+      "status": "verified",
+      "note": "数据只到 11-14，落后 8 天；invsqrt 78,674 / dqi 360.2e9，均更差"
+    },
+    "busyaprime/qcc33-verified-circuits": {
+      "first_seen": "2026-11-22",
+      "status": "verified",
+      "note": "名字里的 33 是笔记本编号，不是分数",
+      "scores": {"invsqrt": 132373.0, "dqi": 925140000000.0}
+    },
+    "busyaprime/33-qcc-v8-members": {
+      "first_seen": "2026-11-22",
+      "status": "verified",
+      "note": "自述 25.33 分，远低于基线"
+    },
+    "junmiaotiao/qcc-frontier-20261119y": {
+      "first_seen": "2026-11-22",
+      "status": "verified",
+      "note": "该账号停在 11-19，之后三天未发新包"
+    },
+    "sheroleg/qcc-dqi-cutoff17-decoder-c60beda8": {
+      "first_seen": "2026-11-22",
+      "status": "verified",
+      "note": "只影响 dqi",
+      "scores": {"dqi": 361960000000.0}
+    },
+    "somejoint/qcc-dqi-892": {
+      "first_seen": "2026-11-22",
+      "status": "verified",
+      "note": "只影响 dqi",
+      "scores": {"dqi": 383550000000.0}
+    },
+    "goodpjw2008/qcc-dqi-swap-collapse": {
+      "first_seen": "2026-11-22",
+      "status": "verified",
+      "note": "只影响 dqi",
+      "scores": {"dqi": 345210000000.0}
+    },
+    "atakanaldemir/qcc-shared-4022-loaders-and-own703-weights": {
+      "first_seen": "2026-11-22",
+      "status": "verified",
+      "note": "自述为格式包，物理待验；未产出更优组件"
+    },
+    "rdaccel/qcc-33-13877-bundle-leotang09": {
+      "first_seen": "2026-11-22 晚",
+      "status": "verified",
+      "note": "v37 来源：invsqrt 与基线同哈希；dqi 与 chem 均更优",
+      "scores": {"invsqrt": 60955.32, "dqi": 306444698286.12, "chem": 251692077.71},
+      "used_in": "v37"
+    },
+    "arsen123/qcc-hash-pinned-verification-harness": {
+      "first_seen": "2026-11-22 晚",
+      "status": "inspected",
+      "note": "无电路文件（只有 JSON/CSV 证书 + 审计脚本）；情报价值：称 3 T 折叠+chem 重拟合的公开 notebook goodpjw2008/qcc-3-t-phase-fold-table-refit-lb-33-14394 v10 = 33.14394；并自证删两个零相位 CCZ 只降静态计数不降实测成本"
+    },
+    "cosmorin/qcc-31-67947-frontier-set": {
+      "first_seen": "2026-11-22 晚",
+      "status": "verified",
+      "note": "invsqrt 63,052.68 明显更差，dqi/chem 未跑（invsqrt 已否决）",
+      "scores": {"invsqrt": 63052.68}
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "rogersjohnson/qc-loader-probe",
+  "title": "QC loader probe",
+  "code_file": "qc_loader_probe.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "sohier/verifiable-circuit-compilation-starter-kit",
+    "somejoint/qcc-our-chemistry-b143-c60-xor2"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

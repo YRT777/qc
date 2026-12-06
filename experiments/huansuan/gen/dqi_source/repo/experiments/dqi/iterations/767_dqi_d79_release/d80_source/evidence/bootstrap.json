@@ -1,0 +1,65 @@
+{
+  "source_commit": "132dc214a422175df04ae001aa13379208e8990e",
+  "copied": [
+    {
+      "path": "build_d79.py",
+      "git_blob_sha": "6e33573c37ea795b7198e45b09aaae8a59c11f06",
+      "sha256": "12d415e4dfea2320bcb7d4936ef5cc085602332e65c49ba8178ceda2697f0222"
+    },
+    {
+      "path": "source_child_d79.py",
+      "git_blob_sha": "0264b17af71cb547e25116fc3f4d415e933013ea",
+      "sha256": "16c4e7cf9b824f90fdef4c13daaec3947ee3f723eeaa8dfb190f1ce8f5d3be5e"
+    },
+    {
+      "path": "hooks_d79.py",
+      "git_blob_sha": "90182f978256dc0bfe31b24ebd003c326dbcc59b",
+      "sha256": "e7901588155f17f3f14bee7ae9ee4704cc0c2a0320307bfb0d2b98ded20d66c9"
+    },
+    {
+      "path": "tensor_borders_d79.py",
+      "git_blob_sha": "2e8a5710adcc488b48400127982389f08ee6e235",
+      "sha256": "9d2ab03f9d5309341a46e049aefad503fd168587b43bab9aba4e3a47f735c620"
+    },
+    {
+      "path": "wide_tensor_d79.py",
+      "git_blob_sha": "bdc943c20c572fb48e6e9ae7d85b3516d146b1cd",
+      "sha256": "e3fba95e0db72a73dde9a955db1997ae66ba8977073dab205bcb1710df576b95"
+    },
+    {
+      "path": "source_shear_d79.py",
+      "git_blob_sha": "b0326b9bdc762a9a4446c66f472625eaef75ed8f",
+      "sha256": "57f747c2588694da6b0819e96e08aacd797d26b43753cbd6d3c801d72f751024"
+    },
+    {
+      "path": "v150_parts_d79.py",
+      "git_blob_sha": "1c816e9f5ef4ec3a8e08f83a6442b2a5974b74b0",
+      "sha256": "bc5d7f131dc5cd5050dcc332fe94848553e47b26e2b3076367aed275877166d8"
+    },
+    {
+      "path": "test_leader_core_d79.py",
+      "git_blob_sha": "4718724380e3840c72bcc1df4f097a9711b25c10",
+      "sha256": "41e9a78e405ca5741f37c0fb2dc06a3ee825b841befec3aefc92f7a645f0598d"
+    },
+    {
+      "path": "check_gap_core_d79.py",
+      "git_blob_sha": "0684c84b277060c7cf5da6db5032e912e7969a43",
+      "sha256": "a3c03605cbef3ac7bad5b81c98ccd511ce012bc8dffd5b97d3cadd95b3f61e9e"
+    },
+    {
+      "path": "prepare_inputs_d79.py",
+      "git_blob_sha": "7b6bc1025efdad074d07125afb8cb9570269c813",
+      "sha256": "163da54a1f57f2b00dbbc5d53033de99adf535fcfb53026ca64d7bbe354af4f5"
+    },
+    {
+      "path": "record_trial_d79.py",
+      "git_blob_sha": "cbec621aadf923aa8b9c438c338b3de3720e4325",
+      "sha256": "70d45aaae8e3b7219320f981a25526b7ed4e00ea6b51936c7ebe05b44f865a00"
+    },
+    {
+      "path": "input_manifest.json",
+      "git_blob_sha": "3c964bfe04cacb385256734149125a319c3fd6a9",
+      "sha256": "0979a89b02caf213a2cb3df7d70efc79281b333c72f3c40ea13fad9c3625d391"
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "updated_utc": "2026-11-20T20:03:51.326922+00:00",
+  "best_complete": "d80_006_virtual_compact",
+  "raw_sha256": "1abd01dedaeaad13194426261b221691268e7b88b53c5817eaf8e8d45c5e2912",
+  "proposed_retention": [
+    {
+      "artifact_id": "work/trials/d80_005_virtual_borders/candidate.kmb",
+      "path": "work/trials/d80_005_virtual_borders/candidate.kmb",
+      "role": "fallback",
+      "reason": "earlier complete checked D80 fallback",
+      "bytes": 589411453,
+      "sha256": "525f8b780657fa4521fa1dbf00d010f6e29b38de3bce3e85f706968919149700"
+    },
+    {
+      "artifact_id": "work/trials/d80_005_virtual_borders/cache/final/dqi.kmb.xz",
+      "path": "work/trials/d80_005_virtual_borders/cache/final/dqi.kmb.xz",
+      "role": "fallback",
+      "reason": "earlier complete checked D80 fallback; lossless compressed primary",
+      "bytes": 48359172,
+      "sha256": "2a3b736cf88707dfa8c46bdd0cd76647421eb853f3f6f43d902bb89abd73fa35"
+    },
+    {
+      "artifact_id": "work/trials/d80_005_virtual_borders/cache/backbone/retention_inputs.pkl",
+      "path": "work/trials/d80_005_virtual_borders/cache/backbone/retention_inputs.pkl",
+      "role": "reusable_fit",
+      "reason": "unchanged inherited fit state at fixed seed20261112",
+      "bytes": 15535734,
+      "sha256": "a1fa5ee5f3beb12b78409acc3475fc70f4dec796e14ed4251c5da2a166724861"
+    },
+    {
+      "artifact_id": "work/trials/d80_005_virtual_borders/cache/backbone/retention_plan.pkl",
+      "path": "work/trials/d80_005_virtual_borders/cache/backbone/retention_plan.pkl",
+      "role": "reusable_fit",
+      "reason": "unchanged inherited fit state at fixed seed20261112",
+      "bytes": 12985,
+      "sha256": "7e57c21fbd3ad70ed80ade0080a9b4e5173b553db4ec2f70bf566635b2811a2f"
+    },
+    {
+      "artifact_id": "work/trials/d80_005_virtual_borders/cache/final/retention_inputs.pkl",
+      "path": "work/trials/d80_005_virtual_borders/cache/final/retention_inputs.pkl",
+      "role": "reusable_fit",
+      "reason": "unchanged inherited fit state at fixed seed20261112",
+      "bytes": 13218239,
+      "sha256": "760bcac1984620cadbcf48a5e8571210412a6ab7b0b9e8a7c5c41ca1409ae584"
+    },
+    {
+      "artifact_id": "work/trials/d80_005_virtual_borders/cache/final/retention_plan.pkl",
+      "path": "work/trials/d80_005_virtual_borders/cache/final/retention_plan.pkl",
+      "role": "reusable_fit",
+      "reason": "unchanged inherited fit state at fixed seed20261112",
+      "bytes": 199,
+      "sha256": "7d98ee81cfea6c8aefcbddd012de9a17579e0a76fc54c3fc19aca3f2ab5cf643"
+    },
+    {
+      "artifact_id": "work/trials/d80_002_combined_lowmem/candidate.kmb",
+      "path": "work/trials/d80_002_combined_lowmem/candidate.kmb",
+      "role": "fallback",
+      "reason": "earlier complete checked D80 fallback",
+      "bytes": 587455298,
+      "sha256": "ad4e5dc790e06a1f736adab133a519fbf7a5ee83c3606d0411c465280f35f2c9"
+    },
+    {
+      "artifact_id": "work/trials/d80_002_combined_lowmem/cache/final/dqi.kmb.xz",
+      "path": "work/trials/d80_002_combined_lowmem/cache/final/dqi.kmb.xz",
+      "role": "fallback",
+      "reason": "earlier complete checked D80 fallback; lossless compressed primary",
+      "bytes": 48325816,
+      "sha256": "df4c3aee3e7a4fd264307b119a903a99c0d715bcb116aa5d1aab1913d9afbbfb"
+    },
+    {
+      "artifact_id": "work/trials/d80_002_combined_lowmem/cache/backbone/retention_inputs.pkl",
+      "path": "work/trials/d80_002_combined_lowmem/cache/backbone/retention_inputs.pkl",
+      "role": "reusable_fit",
+      "reason": "unchanged inherited fit state at fixed seed20261112",
+      "bytes": 15528364,
+      "sha256": "5373a1eb7e7d879978acf472f390b1bc6376b3be99b717203b708c29a00080d8"
+    },
+    {
+      "artifact_id": "work/trials/d80_002_combined_lowmem/cache/backbone/retention_plan.pkl",
+      "path": "work/trials/d80_002_combined_lowmem/cache/backbone/retention_plan.pkl",
+      "role": "reusable_fit",
+      "reason": "unchanged inherited fit state at fixed seed20261112",
+      "bytes": 14294,
+      "sha256": "8367e9b5c9cddae243f0248c42655c4fb4db4a292918191e699ba304654cb797"
+    },
+    {
+      "artifact_id": "work/trials/d80_002_combined_lowmem/cache/final/retention_inputs.pkl",
+      "path": "work/trials/d80_002_combined_lowmem/cache/final/retention_inputs.pkl",
+      "role": "reusable_fit",
+      "reason": "unchanged inherited fit state at fixed seed20261112",
+      "bytes": 13222406,
+      "sha256": "8050f5303d84b76e900eecdfe0abf3f533c52e6f60f4b15f814cf503f0dce4f1"
+    },
+    {
+      "artifact_id": "work/trials/d80_002_combined_lowmem/cache/final/retention_plan.pkl",
+      "path": "work/trials/d80_002_combined_lowmem/cache/final/retention_plan.pkl",
+      "role": "reusable_fit",
+      "reason": "unchanged inherited fit state at fixed seed20261112",
+      "bytes": 199,
+      "sha256": "2e5a77211c680309219e76eff6226522796d0b187741425d5acd05997bc11128"
+    },
+    {
+      "artifact_id": "work/trials/d80_006_virtual_compact/candidate.kmb",
+      "path": "work/trials/d80_006_virtual_compact/candidate.kmb",
+      "role": "candidate",
+      "reason": "best complete checked D80 result",
+      "bytes": 590323789,
+      "sha256": "1abd01dedaeaad13194426261b221691268e7b88b53c5817eaf8e8d45c5e2912"
+    },
+    {
+      "artifact_id": "work/trials/d80_006_virtual_compact/cache/final/dqi.kmb.xz",
+      "path": "work/trials/d80_006_virtual_compact/cache/final/dqi.kmb.xz",
+      "role": "candidate",
+      "reason": "best complete checked D80 result; lossless compressed primary",
+      "bytes": 48391196,
+      "sha256": "ff88fa53534585f92561f8b237bd08ca3b776ab0f7e79f87d731257c8a7c106c"
+    },
+    {
+      "artifact_id": "work/trials/d80_006_virtual_compact/cache/backbone/retention_inputs.pkl",
+      "path": "work/trials/d80_006_virtual_compact/cache/backbone/retention_inputs.pkl",
+      "role": "reusable_fit",
+      "reason": "unchanged inherited fit state at fixed seed20261112",
+      "bytes": 15538148,
+      "sha256": "c37708441c1a8f3cfa41d0022ec63e5767c72de57ea21b258ebdf667cc2a61d4"
+    },
+    {
+      "artifact_id": "work/trials/d80_006_virtual_compact/cache/backbone/retention_plan.pkl",
+      "path": "work/trials/d80_006_virtual_compact/cache/backbone/retention_plan.pkl",
+      "role": "reusable_fit",
+      "reason": "unchanged inherited fit state at fixed seed20261112",
+      "bytes": 12985,
+      "sha256": "aa3a815b8e2bfad0b07c9f232a17e1c59862e28505095e83ab614fd053f1af90"
+    },
+    {
+      "artifact_id": "work/trials/d80_006_virtual_compact/cache/final/retention_inputs.pkl",
+      "path": "work/trials/d80_006_virtual_compact/cache/final/retention_inputs.pkl",
+      "role": "reusable_fit",
+      "reason": "unchanged inherited fit state at fixed seed20261112",
+      "bytes": 13224776,
+      "sha256": "06eefd27faa6e6a06ae8092dc54c5f07415e49e877848858e77383d124be646b"
+    },
+    {
+      "artifact_id": "work/trials/d80_006_virtual_compact/cache/final/retention_plan.pkl",
+      "path": "work/trials/d80_006_virtual_compact/cache/final/retention_plan.pkl",
+      "role": "reusable_fit",
+      "reason": "unchanged inherited fit state at fixed seed20261112",
+      "bytes": 199,
+      "sha256": "50866108b5451e598919861a7d840e5e2b184e04f8be35b5cf7cc8046d756a8c"
+    },
+    {
+      "artifact_id": "work/trials/d80_006_virtual_compact/cache/backbone/dqi.kmb.xz",
+      "path": "work/trials/d80_006_virtual_compact/cache/backbone/dqi.kmb.xz",
+      "role": "continuation",
+      "reason": "self-generated best-build checkpoint for exact continuation",
+      "bytes": 48391196,
+      "sha256": "ff88fa53534585f92561f8b237bd08ca3b776ab0f7e79f87d731257c8a7c106c"
+    },
+    {
+      "artifact_id": "work/trials/d80_006_virtual_compact/cache/backbone/initial.kmb.xz",
+      "path": "work/trials/d80_006_virtual_compact/cache/backbone/initial.kmb.xz",
+      "role": "continuation",
+      "reason": "self-generated best-build checkpoint for exact continuation",
+      "bytes": 48405236,
+      "sha256": "f8bfac7df6a1ba6e094be0516d03dae3fb0515220a068062ccbc3ff7f7204971"
+    },
+    {
+      "artifact_id": "inputs/leader_dqi_gen_2026-11-20.zip",
+      "path": "inputs/leader_dqi_gen_2026-11-20.zip",
+      "role": "accepted_input",
+      "reason": "leader",
+      "bytes": 889669,
+      "sha256": "09fe50cf2d14971df75584c8bbdb4af5f6af769f01e41945855b7b39f8954642"
+    },
+    {
+      "artifact_id": "inputs/builder580.zip",
+      "path": "inputs/builder580.zip",
+      "role": "accepted_input",
+      "reason": "builder580",
+      "bytes": 8781723,
+      "sha256": "403c478abed582a188d0745a7953198b9e4e958dfe835067b8f6f8c359b86f23"
+    },
+    {
+      "artifact_id": "inputs/atakan_release.zip",
+      "path": "inputs/atakan_release.zip",
+      "role": "accepted_input",
+      "reason": "atakan_transport",
+      "bytes": 1935180,
+      "sha256": "649d398b24cbc3ee897c7283fa67a436fb39dd2465533725d6af086d894b9b28"
+    },
+    {
+      "artifact_id": "inputs/pinned_sources/conditional_flag.py",
+      "path": "inputs/pinned_sources/conditional_flag.py",
+      "role": "accepted_input",
+      "reason": "frozen_v150_source",
+      "bytes": 1907,
+      "sha256": "8c4cbc29680ce0b963398f00beda43725c23521909185628c77dbc9608c24942"
+    },
+    {
+      "artifact_id": "inputs/pinned_sources/fused_division.py",
+      "path": "inputs/pinned_sources/fused_division.py",
+      "role": "accepted_input",
+      "reason": "frozen_v150_source",
+      "bytes": 2757,
+      "sha256": "0a486ec1dbb5c27733c8760c68e3e842acde5b7cf623290674a9a44432dd0d71"
+    },
+    {
+      "artifact_id": "inputs/pinned_sources/phase_source_v677r2a.py",
+      "path": "inputs/pinned_sources/phase_source_v677r2a.py",
+      "role": "accepted_input",
+      "reason": "frozen_v150_source",
+      "bytes": 8045,
+      "sha256": "a42042e5b437544b7c6d3e4870eb9879bb1a8a65690ee4eb340cf003b43f2b95"
+    },
+    {
+      "artifact_id": "inputs/pinned_sources/selector_701.py",
+      "path": "inputs/pinned_sources/selector_701.py",
+      "role": "accepted_input",
+      "reason": "frozen_v150_source",
+      "bytes": 5027,
+      "sha256": "3f0102044ea044a7018e7f49199d312b1197f7dd9e27668e841707217d86d849"
+    }
+  ],
+  "retention_status": "proposed; coordinator confirmation required; nothing deleted by this script",
+  "exact_launch_programs_verified": 40,
+  "read_only_control_hashes": {
+    "kickmix_so": "c66b3216c4029e0cdfd09054306aa0feadf53ab2f50c1164e37f752874e5005e",
+    "v143": "35dda44ffb6f5c43b79c15556a41b042d172659e350f9f68c0d63384dee176e4"
+  },
+  "owned_work_bytes": 10431194209,
+  "owned_work_budget_bytes": 12884901888,
+  "audit_peak_ram_gib": 0.012603759765625,
+  "scope": "metadata and artifact integrity only; no new scientific trial, official check, package or release"
+}

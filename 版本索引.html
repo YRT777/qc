@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QC · 可验证量子电路编译 · 项目索引</title>
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#121821; --panel2:#182230; --line:#22303f;
+    --txt:#e6edf3; --dim:#8b9bb0; --dim2:#5c6b7f;
+    --cyan:#3ddbd9; --blue:#4c9aff; --violet:#a78bfa; --amber:#f5a623;
+    --red:#ff6b6b; --green:#4ade80;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--txt);
+    font-family:-apple-system,"PingFang SC","Helvetica Neue",Arial,sans-serif;
+    font-size:14px; line-height:1.65; padding:40px 28px 80px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1100px;margin:0 auto}
+  h1{font-size:26px;font-weight:600;letter-spacing:-.3px}
+  h2{font-size:15px;font-weight:600;color:var(--cyan);
+     letter-spacing:.5px;margin-bottom:16px;padding-bottom:8px;
+     border-bottom:1px solid var(--line)}
+  h3{font-size:13px;font-weight:600;color:var(--dim);margin-bottom:8px}
+  .sub{color:var(--dim);font-size:13px;margin-top:8px}
+  .sub code{color:var(--cyan);background:var(--panel2);padding:1px 6px;border-radius:4px;font-size:12px}
+
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .badge{font-size:11px;padding:3px 10px;border-radius:20px;border:1px solid var(--line);
+         color:var(--dim);background:var(--panel)}
+  .badge.ok{color:var(--green);border-color:#1e4d33;background:#0f2419}
+  .badge.warn{color:var(--amber);border-color:#4d3a10;background:#241c08}
+
+  .grid{display:grid;gap:14px;margin-top:26px}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:1fr 1fr}
+  @media(max-width:820px){.g4,.g3,.g2{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.g4,.g3,.g2{grid-template-columns:1fr}}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .card .k{font-size:11px;color:var(--dim2);letter-spacing:.6px;text-transform:uppercase}
+  .card .v{font-size:24px;font-weight:600;margin-top:6px;font-variant-numeric:tabular-nums}
+  .card .n{font-size:11px;color:var(--dim);margin-top:4px}
+  .v.cyan{color:var(--cyan)} .v.blue{color:var(--blue)}
+  .v.violet{color:var(--violet)} .v.amber{color:var(--amber)}
+  .v.red{color:var(--red)} .v.green{color:var(--green)}
+
+  section{margin-top:38px}
+
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;font-weight:500;color:var(--dim2);font-size:11px;
+     letter-spacing:.5px;padding:0 10px 9px;border-bottom:1px solid var(--line)}
+  td{padding:10px;border-bottom:1px solid #161d27;vertical-align:middle}
+  tr:last-child td{border-bottom:none}
+  td.num{font-variant-numeric:tabular-nums;font-weight:600}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+
+  .bar{height:7px;border-radius:4px;background:#1a2432;overflow:hidden;min-width:80px}
+  .bar > i{display:block;height:100%;border-radius:4px}
+
+  .tag{display:inline-block;font-size:10px;padding:1px 7px;border-radius:4px;
+       border:1px solid;font-weight:500}
+  .t-hot{color:var(--red);border-color:#4d1f1f;background:#25100f}
+  .t-mid{color:var(--amber);border-color:#4d3a10;background:#241c08}
+  .t-cold{color:var(--green);border-color:#1e4d33;background:#0f2419}
+
+  .timeline{position:relative;padding-left:22px;margin-top:6px}
+  .timeline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:1px;background:var(--line)}
+  .tl{position:relative;padding:9px 0}
+  .tl::before{content:"";position:absolute;left:-19px;top:16px;width:7px;height:7px;
+              border-radius:50%;background:var(--panel);border:2px solid var(--dim2)}
+  .tl.on::before{border-color:var(--cyan);background:var(--cyan)}
+  .tl.urgent::before{border-color:var(--red);background:var(--red)}
+  .tl .d{font-size:12px;color:var(--dim2);font-variant-numeric:tabular-nums}
+  .tl .t{font-size:13px}
+  .tl .r{font-size:11px;color:var(--amber);margin-left:6px}
+
+  .note{background:var(--panel);border-left:2px solid var(--blue);
+        padding:14px 18px;border-radius:0 8px 8px 0;font-size:13px;color:var(--dim)}
+  .note b{color:var(--txt);font-weight:500}
+  .note.warn{border-left-color:var(--amber)}
+  .note.hot{border-left-color:var(--red)}
+
+  ol,ul{padding-left:20px}
+  li{margin:6px 0;color:var(--dim)}
+  li b{color:var(--txt);font-weight:500}
+
+  .chk{list-style:none;padding-left:0}
+  .chk li{padding-left:24px;position:relative}
+  .chk li::before{content:"○";position:absolute;left:4px;color:var(--dim2)}
+  .chk li.done::before{content:"●";color:var(--green)}
+  .chk li.p0::before{color:var(--red)}
+
+  footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);
+         font-size:11px;color:var(--dim2);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Google Quantum AI · 可验证量子电路编译</h1>
+  <div class="sub">
+    唯一权威路径 <code>~/Documents/分析/kaggle/QC</code> ｜ 建档 2026-10-29 ｜ 这不是机器学习赛
+  </div>
+  <div class="badges">
+    <span class="badge ok">档案已建</span>
+    <span class="badge ok">规则已接受</span>
+    <span class="badge ok">数据已下载</span>
+    <span class="badge ok">三题基线 PASS</span>
+    <span class="badge ok">LB 22.85885</span>
+    <span class="badge warn">差铜牌 0.0096</span>
+    <span class="badge">1516 队</span>
+    <span class="badge">无 GPU 需求</span>
+  </div>
+
+  <div class="grid g4">
+    <div class="card"><div class="k">奖金池</div><div class="v cyan">$150,000</div><div class="n">主榜 100k + 附加 50k</div></div>
+    <div class="card"><div class="k">距最终截止</div><div class="v blue">83 天</div><div class="n">2027-01-20</div></div>
+    <div class="card"><div class="k">本地闭环</div><div class="v green">已打通</div><div class="n">三题全跑一遍 9 分钟</div></div>
+    <div class="card"><div class="k">榜首 / 公开上限</div><div class="v violet">26.14 <span style="font-size:14px;color:var(--dim2)">/ 22.80</span></div><div class="n">差距 1.147×</div></div>
+  </div>
+
+  <section>
+    <h2>三题基线（2026-10-29 本地实测，全部 PASS）</h2>
+    <table>
+      <thead><tr>
+        <th style="width:110px">题</th><th style="width:170px">基线 cost</th>
+        <th style="width:70px">Q</th><th style="width:110px">T（Toffoli）</th>
+        <th style="width:80px">本地耗时</th><th>关键校验</th>
+      </tr></thead>
+      <tbody>
+        <tr><td><b>invsqrt</b></td><td class="num">2,076,774.23</td><td class="num">260</td>
+            <td class="num">7,735</td><td>4:28</td>
+            <td style="color:var(--green)">✅ 论文称 260/7,988 → 实测 260/7,987.59</td></tr>
+        <tr><td><b>dqi</b></td><td class="num">2.444e13</td><td class="num">1,893</td>
+            <td class="num">5,725,108</td><td>2:46</td>
+            <td style="color:var(--green)">✅ 102,400 shots 零错误</td></tr>
+        <tr><td><b>dfthcsos</b></td><td class="num">3.356e9</td><td class="num">730</td>
+            <td class="num">93,237</td><td>1:39</td>
+            <td>error_2 = 18.64 mHa（门槛 20）· Λ = 308.456（地板 49）</td></tr>
+      </tbody>
+    </table>
+    <div class="note" style="margin-top:16px">
+      <b>比率校验：</b>用基线 ÷ 公开最优比率反推，三题乘积的几何平均 =
+      <span class="mono">(20.291×59.226×9.863)^(1/3) = 22.80036</span>，
+      与排行榜公开最优 <b>22.80016</b> 吻合。
+      <br>⇒ <b>本地验证器 = 排行榜打分器，这个结论已被数据证实。</b>
+    </div>
+  </section>
+
+  <section>
+    <h2>核心：三题比率与杠杆</h2>
+    <div class="note">
+      <b>总分 = 三题（官方成本 ÷ 我的成本）的几何平均。</b>
+      公开榜最高分 notebook 自报的比率是 <span class="mono">20.291 × 59.226 × 9.863</span>，
+      几何平均 <span class="mono">22.80036</span> —— 与排行榜完全吻合。
+      <br>⇒ <b>化学题（9.86×）是唯一还在个位数的短板，也是最大杠杆。</b>
+    </div>
+    <div class="grid" style="margin-top:16px">
+      <table>
+        <thead><tr>
+          <th style="width:130px">题</th><th style="width:110px">公开比率</th>
+          <th>相对水平</th><th style="width:90px">状态</th>
+          <th style="width:150px">提到 +50% 后总分</th><th style="width:70px">优先级</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td><b>dfthcsos</b><br><span style="font-size:11px;color:var(--dim2)">量子化学 FeMoCo</span></td>
+            <td class="num" style="color:var(--green)">9.863×</td>
+            <td><div class="bar"><i style="width:17%;background:var(--green)"></i></div></td>
+            <td><span class="tag t-cold">蓝海</span></td>
+            <td class="num" style="color:var(--green)">26.16 <span style="font-size:11px;color:var(--dim2)">=榜首</span></td>
+            <td><b style="color:var(--green)">P1</b></td>
+          </tr>
+          <tr>
+            <td><b>invsqrt</b><br><span style="font-size:11px;color:var(--dim2)">聚变 1/√x 相位</span></td>
+            <td class="num" style="color:var(--amber)">20.291×</td>
+            <td><div class="bar"><i style="width:34%;background:var(--amber)"></i></div></td>
+            <td><span class="tag t-mid">63 比特已近上限</span></td>
+            <td class="num">25.66</td>
+            <td>P2</td>
+          </tr>
+          <tr>
+            <td><b>dqi</b><br><span style="font-size:11px;color:var(--dim2)">RS 译码器</span></td>
+            <td class="num" style="color:var(--red)">59.226×</td>
+            <td><div class="bar"><i style="width:100%;background:var(--red)"></i></div></td>
+            <td><span class="tag t-hot">红海</span></td>
+            <td class="num">25.66</td>
+            <td>P3</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note warn" style="margin-top:16px">
+      <b>关键推理（推断，待验证）：</b>榜首 26.141 ÷ 22.800 = 1.1465×，需三题乘积放大 1.507×。
+      单变量检验：只把化学从 9.863 提到 <b>14.9</b> → <span class="mono">(20.291×59.226×14.9)^(1/3) = 26.16</span>，
+      与榜首几乎完全重合。
+      <br>⇒ 榜首很可能就是在化学题上突破，另两题沿用公开水位。<b>这就是我们的主攻方向。</b>
+    </div>
+  </section>
+
+  <section>
+    <h2>分数刻度</h2>
+    <table>
+      <thead><tr><th style="width:90px">总分</th><th style="width:150px">含义</th><th>位置</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1.00</td><td>原样提交官方参考电路</td>
+            <td><div class="bar"><i style="width:4%;background:var(--dim2)"></i></div></td></tr>
+        <tr><td class="num">21.55</td><td>全体中位数（1516 队）</td>
+            <td><div class="bar"><i style="width:82%;background:var(--violet)"></i></div></td></tr>
+        <tr><td class="num">22.80</td><td>公开 notebook 上限</td>
+            <td><div class="bar"><i style="width:87%;background:var(--blue)"></i></div></td></tr>
+        <tr><td class="num">23.62</td><td>前 20 名门槛</td>
+            <td><div class="bar"><i style="width:90%;background:var(--amber)"></i></div></td></tr>
+        <tr><td class="num">26.14</td><td>榜首 Breaking1800</td>
+            <td><div class="bar"><i style="width:100%;background:var(--red)"></i></div></td></tr>
+      </tbody>
+    </table>
+    <div class="note hot" style="margin-top:14px">
+      <b>分布极扁：45.3% 的队伍（687/1516）已经在 22 分以上。</b>
+      拿到 22.8（照抄公开方案）也只能进前 30–40%。真正的分水岭是 23.6 以上。
+    </div>
+  </section>
+
+  <section>
+    <h2>里程碑</h2>
+    <div class="timeline">
+      <div class="tl on"><div class="d">2026-10-22 · 已过</div><div class="t">开赛</div></div>
+      <div class="tl urgent">
+        <div class="d">2026-11-20 <span class="r">剩 22 天</span></div>
+        <div class="t">中点奖截止 $10,000 —— 需公开 LB 最高 <b>且 notebook 已公开</b></div>
+      </div>
+      <div class="tl"><div class="d">2027-01-04 <span class="r">剩 67 天</span></div>
+        <div class="t">最长领先奖统计截止 $10,000</div></div>
+      <div class="tl"><div class="d">2027-01-13 <span class="r">剩 76 天</span></div>
+        <div class="t">报名 / 队伍合并截止</div></div>
+      <div class="tl"><div class="d">2027-01-20 <span class="r">剩 83 天</span></div>
+        <div class="t">最终提交截止</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>路线</h2>
+    <table>
+      <thead><tr><th style="width:60px">阶梯</th><th style="width:150px">目标</th><th>关键动作</th><th style="width:110px">预期分</th></tr></thead>
+      <tbody>
+        <tr><td><b>L1</b></td><td>打通闭环</td>
+            <td>接受规则 → 下 verifiers → 装 PyPI kickmix → 跑通官方 invsqrt → 原样打包提交</td>
+            <td class="num">1.0</td></tr>
+        <tr><td><b>L2</b></td><td>抄底</td>
+            <td>复现三题公开零件（63-qubit invsqrt / 895-qubit DQI / R8-B143-C60 化学）</td>
+            <td class="num">22.7–22.8</td></tr>
+        <tr><td><b>L3</b></td><td>突破</td>
+            <td>主攻化学：QROM 装载（被 128 比特卡）→ 分解 (R,B,C) → Givens 树</td>
+            <td class="num" style="color:var(--green)">26+</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>提交版本</h2>
+    <table>
+      <thead><tr><th style="width:40px">#</th><th style="width:110px">版本</th><th style="width:90px">日期</th>
+        <th>说明</th><th style="width:80px">invsqrt</th><th style="width:70px">dqi</th>
+        <th style="width:80px">chem</th><th style="width:70px">LB</th><th style="width:70px">状态</th></tr></thead>
+      <tbody>
+        <tr><td class="num">5</td><td class="mono">v04_chem990</td><td>2026-10-30</td>
+            <td>三题公开最优：x0 chem + iter014 dqi</td>
+            <td class="num">20.291</td><td class="num">59.570</td><td class="num">9.878</td>
+            <td class="num">22.87</td><td class="num" style="color:var(--green)">22.85885</td>
+            <td><span class="tag t-warm">当前最好</span></td></tr>
+        <tr><td class="num">4</td><td class="mono">v03_dqi59</td><td>2026-10-30</td>
+            <td>dqi 换 hengck23 iter014（889Q）</td>
+            <td class="num">20.291</td><td class="num">59.570</td><td class="num">9.815</td>
+            <td class="num">22.85</td><td class="num">22.84963</td>
+            <td><span class="tag t-cold">已被 v04 超越</span></td></tr>
+        <tr><td class="num">3</td><td class="mono">v02_combo2280</td><td>2026-10-29</td>
+            <td>heliosli 22.80 组合，dqi 换 895Q</td>
+            <td class="num">20.291</td><td class="num">59.226</td><td class="num">9.815</td>
+            <td class="num">22.80</td><td class="num" style="color:var(--green)">22.80578</td>
+            <td><span class="tag t-cold">已被 v03/v04 超越</span></td></tr>
+        <tr><td class="num">2</td><td class="mono">v01_combo22</td><td>2026-10-29</td>
+            <td>busyaprime V8 组合，889Q dqi</td>
+            <td class="num">20.291</td><td class="num">58.920</td><td class="num">9.815</td>
+            <td class="num">22.72</td><td class="num">22.72431</td>
+            <td><span class="tag t-cold">已被 v02 超越</span></td></tr>
+        <tr><td class="num">1</td><td class="mono">v00_baseline</td><td>2026-10-29</td>
+            <td>官方参考解原样，验证管线</td>
+            <td class="num">1.000</td><td class="num">1.000</td><td class="num">1.000</td>
+            <td class="num">1.000</td><td class="num">1.00000</td>
+            <td><span class="tag t-cold">基线</span></td></tr>
+        <tr><td colspan="9" style="color:var(--dim2);text-align:center;padding:18px">
+          三题均为公开最优零件 · 铜牌线 22.86842，差 0.0096 · 详见 docs/08/10/11
+        </td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>下一步</h2>
+    <ul class="chk">
+      <li class="done">接受竞赛规则 · 下载数据（1.02 GB，大小全校验）· 装 kickmix</li>
+      <li class="done">三题基线全部 PASS，cost 已入台账</li>
+      <li class="done">与论文对账：invsqrt 260 qubit / 7,987.59 Toffoli ✅</li>
+      <li class="p0"><b>原样打包提交，拿 1.0 分</b> —— 证明打包→提交→回分管线可用</li>
+      <li>建 3.13 venv 解决 qualtran（仅"自建电路"需要，验证不需要）</li>
+      <li>复现公开三题零件（63-qubit invsqrt / 895-qubit DQI / R8-B143-C60 化学）</li>
+      <li>攻化学：ANGLES 电路占 85.3% T，但只剩 9 比特预算</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>化学题的成本地图（实测）</h2>
+    <table>
+      <thead><tr><th style="width:200px">项</th><th style="width:110px">Toffoli</th>
+        <th style="width:80px">占比</th><th>能不能动</th></tr></thead>
+      <tbody>
+        <tr><td><b>ANGLES 电路</b></td><td class="num">79,480</td>
+            <td class="num" style="color:var(--green)">85.3%</td>
+            <td>✅ 主战场，但宽度 119/128，只剩 <b>9 比特</b></td></tr>
+        <tr><td>inner_state_prep</td><td class="num">9,461</td><td class="num">10.1%</td>
+            <td>由张量分解决定</td></tr>
+        <tr><td>Givens 旋转</td><td class="num">3,450</td><td class="num">3.7%</td>
+            <td>= 2×(N−1)×(2·brot−1)，brot 降 1 省 300</td></tr>
+        <tr><td>outer_state_prep</td><td class="num">846</td><td class="num">0.9%</td>
+            <td>由分解决定</td></tr>
+      </tbody>
+    </table>
+    <div class="note hot" style="margin-top:14px">
+      <b>真正的大杠杆是 Λ，但没人走通。</b>
+      λ_eff = √(E_gap(2Λ − E_gap))，基线 Λ = 308.456，官方地板 49.0。
+      若压到地板，λ_eff 从 49.30 → 19.19（<b>2.57 倍</b>），化学比率 9.86 → 25.3，总分可达 <b>31.2</b>。
+      <br>但社区实测：<b>所有拟合都卡在 Λ 290–308</b>，要 2 倍得压到 75.8 —— 没人做到。
+    </div>
+  </section>
+
+  <section>
+    <h2>这个项目最反直觉的三件事</h2>
+    <div class="grid g3">
+      <div class="card">
+        <div class="k">01</div>
+        <div style="font-size:13px;margin-top:8px;color:var(--dim)">
+          没有数据集、没有训练、不需要 GPU。你交的是三段<b style="color:var(--txt)">电路程序</b>，评的是"比官方省多少"。
+        </div>
+      </div>
+      <div class="card">
+        <div class="k">02</div>
+        <div style="font-size:13px;margin-top:8px;color:var(--dim)">
+          本地验证器<b style="color:var(--txt)">就是</b>排行榜打分器。迭代几乎零成本，不用靠提交试错。
+        </div>
+      </div>
+      <div class="card">
+        <div class="k">03</div>
+        <div style="font-size:13px;margin-top:8px;color:var(--dim)">
+          提交失败是<b style="color:var(--red)">整份作废</b>，不是扣分。打包前必须过校验器。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Google Quantum AI - Verifiable Quantum Circuit Compilation · Kaggle 161954</span>
+    <span>本看板随 <span class="mono">00_思路档案/99_更新日志.md</span> 同步</span>
+  </footer>
+
+</div>
+</body>
+</html>

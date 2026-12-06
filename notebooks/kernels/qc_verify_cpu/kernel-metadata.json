@@ -1,0 +1,16 @@
+{
+  "id": "rogersjohnson/qc-verify-cpu",
+  "title": "QC verify cpu",
+  "code_file": "qc_verify_cpu.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [
+    "google-verifiable-quantum-circuit-compilation"
+  ],
+  "kernel_sources": []
+}

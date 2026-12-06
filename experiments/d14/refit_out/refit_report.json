@@ -1,0 +1,26 @@
+{
+ "start": "submission.npz",
+ "start_sha256": "647693ffdc8cf27cd3d23c6fcf1715360fb6b6dc1dc3e7b87618a1b1dc91a140",
+ "out_sha256": "67ec9ef0ddc63d3afa6771ab8ee88b0f54a9088dd2230ef6a6ff1fe8151be47b",
+ "minutes": 25.0,
+ "margin": 1.5e-09,
+ "accept_margin": 1e-09,
+ "start_metrics": {
+  "lambda_eff": 46.897381262647976,
+  "error_1": 0.019999979999999012,
+  "error_2": 0.01999999699788714,
+  "E_gap": 3.914898003000417,
+  "Lambda": 282.85421407795315,
+  "gap_in_domain": true
+ },
+ "best_metrics": {
+  "lambda_eff": 46.89691541766817,
+  "error_1": 0.019999998000004092,
+  "error_2": 0.019999998498085963,
+  "E_gap": 3.9148980014979315,
+  "Lambda": 282.84863375836085,
+  "gap_in_domain": true
+ },
+ "improved": true,
+ "seconds": 1512.1
+}

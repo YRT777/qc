@@ -1,0 +1,15 @@
+{
+ "id": "rogersjohnson/qcc-isr-w3-m8-cap39",
+ "title": "qcc isr w3_m8_cap39",
+ "code_file": "build_sweep.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": false,
+ "dataset_sources": [
+  "dziyanavalenta/q2026-v155-isr-generator"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}

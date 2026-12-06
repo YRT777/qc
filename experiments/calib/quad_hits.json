@@ -1,0 +1,182 @@
+[
+ {
+  "target": 14,
+  "products": [
+   [
+    [
+     28
+    ],
+    [
+     40
+    ]
+   ]
+  ],
+  "linear": [],
+  "toffolis": 1,
+  "variables": 37,
+  "affine_dimension": 38,
+  "quadratic_dimension": 624,
+  "at": 34000
+ },
+ {
+  "target": 15,
+  "products": [
+   [
+    [
+     14,
+     29,
+     50,
+     51,
+     54,
+     55,
+     61
+    ],
+    [
+     27,
+     57,
+     61
+    ]
+   ],
+   [
+    [
+     22,
+     40,
+     41,
+     52,
+     54,
+     55
+    ],
+    [
+     50,
+     61
+    ]
+   ]
+  ],
+  "linear": [
+   29,
+   50,
+   51,
+   54,
+   61
+  ],
+  "toffolis": 2,
+  "variables": 37,
+  "affine_dimension": 38,
+  "quadratic_dimension": 614,
+  "at": 34000
+ },
+ {
+  "target": 21,
+  "products": [
+   [
+    [
+     28
+    ],
+    [
+     51
+    ]
+   ]
+  ],
+  "linear": [],
+  "toffolis": 1,
+  "variables": 37,
+  "affine_dimension": 38,
+  "quadratic_dimension": 621,
+  "at": 34000
+ },
+ {
+  "target": 22,
+  "products": [
+   [
+    [
+     28
+    ],
+    [
+     41
+    ]
+   ]
+  ],
+  "linear": [],
+  "toffolis": 1,
+  "variables": 37,
+  "affine_dimension": 38,
+  "quadratic_dimension": 623,
+  "at": 34000
+ },
+ {
+  "target": 29,
+  "products": [
+   [
+    [
+     21
+    ],
+    [
+     22
+    ]
+   ]
+  ],
+  "linear": [],
+  "toffolis": 1,
+  "variables": 37,
+  "affine_dimension": 38,
+  "quadratic_dimension": 624,
+  "at": 34000
+ },
+ {
+  "target": 52,
+  "products": [
+   [
+    [
+     41
+    ],
+    [
+     51
+    ]
+   ]
+  ],
+  "linear": [],
+  "toffolis": 1,
+  "variables": 37,
+  "affine_dimension": 38,
+  "quadratic_dimension": 623,
+  "at": 34000
+ },
+ {
+  "target": 54,
+  "products": [
+   [
+    [
+     40
+    ],
+    [
+     51
+    ]
+   ]
+  ],
+  "linear": [],
+  "toffolis": 1,
+  "variables": 37,
+  "affine_dimension": 38,
+  "quadratic_dimension": 623,
+  "at": 34000
+ },
+ {
+  "target": 55,
+  "products": [
+   [
+    [
+     14
+    ],
+    [
+     21
+    ]
+   ]
+  ],
+  "linear": [],
+  "toffolis": 1,
+  "variables": 37,
+  "affine_dimension": 38,
+  "quadratic_dimension": 624,
+  "at": 34000
+ }
+]
