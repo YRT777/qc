@@ -59,17 +59,17 @@ def build_generations(path):
     gens = collections.defaultdict(list)      # wire -> [count_gen0, count_gen1, ...]
     first_is_use = {}
     for idx, (u, d, r) in enumerate(scan(path)):
-        for w in r:
-            gens[w].append(0)                 # 复位开新代
-            first_is_use.setdefault(w, False)
         for w in d:
             first_is_use.setdefault(w, False)
-        for w in u:
+        for w in u:                               # 先记本代的读（HMR 的读属于当代）
             if w not in gens:
                 gens[w] = [0]
             if w not in first_is_use:
-                first_is_use[w] = True        # 先被读、后未定义过 ⇒ 输入线
+                first_is_use[w] = True            # 先被读、从未定义过 ⇒ 输入线
             gens[w][-1] += 1
+        for w in r:                               # 后开新代（HMR 的复位属于下一代）
+            gens[w].append(0)
+            first_is_use.setdefault(w, False)
     return gens, first_is_use
 
 
@@ -81,6 +81,7 @@ def profile(path, verbose=False):
     dirty = set(live)
     pl = (0, -1)
     pd = (0, -1)
+    maxgap = (0, -1)
     cand = []
     for i, (u, d, r) in enumerate(scan(path)):
         for w in d:
@@ -93,7 +94,10 @@ def profile(path, verbose=False):
             pl = (len(live), i)
         if len(dirty) > pd[0]:
             pd = (len(dirty), i)
-            cand = sorted(dirty - live)
+        gap = dirty - live                       # 同一时刻：脏但已死 ⇒ 可直接回收
+        if len(gap) > maxgap[0]:
+            maxgap = (len(gap), i)
+            cand = sorted(gap)
         for w in u:
             if w in left:
                 k = ptr[w]
@@ -106,7 +110,7 @@ def profile(path, verbose=False):
             dirty.discard(w)
             ptr[w] += 1
     return dict(wires=len(gens), peak_live=pl, peak_dirty=pd,
-                recoverable=pd[0] - pl[0], candidates=cand[:40])
+                recoverable=maxgap[0], recoverable_at=maxgap[1], candidates=cand[:40])
 
 
 if __name__ == '__main__':

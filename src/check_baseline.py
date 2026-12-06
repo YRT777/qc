@@ -17,7 +17,8 @@ DOCS = Path(__file__).resolve().parent.parent / 'docs'
 VERDICT = re.compile(r'(关闭|关掉|判死|作废|可以关|这条线.*关)')
 # 比较句才是分母错发生的地方：写了「差 X%」「X 倍」「省 X%」就必须交代和谁比
 COMPARE = re.compile(r'(差\s*\d|省\s*\d|\d+(?:\.\d+)?\s*[%×倍])')
-BASELINE = re.compile(r'baseline\s*[=:：]\s*\S+', re.I)
+BASELINE = re.compile(r'baseline\s*[=:：]\s*(.+)', re.I)
+CIRC = re.compile(r'([A-Za-z0-9_\-]+\.(?:kmx|kmb))')
 
 
 def main():
@@ -29,7 +30,16 @@ def main():
         hit = VERDICT.search(txt) or COMPARE.search(txt)
         if not hit:
             continue
-        if BASELINE.search(txt):
+        m = BASELINE.search(txt)
+        if m:
+            decl = set(CIRC.findall(m.group(1)))
+            if decl:
+                rest = txt[:m.start()] + txt[m.end():]
+                used = set(CIRC.findall(rest))
+                if not (decl & used):
+                    bad.append((f.name, txt[:m.start()].count('\n') + 1,
+                                'baseline 声明的电路 %s 在正文里没出现（跨电路比较）' % '/'.join(decl)))
+                    continue
             continue
         line = txt[:hit.start()].count('\n') + 1
         bad.append((f.name, line, hit.group(1)))
