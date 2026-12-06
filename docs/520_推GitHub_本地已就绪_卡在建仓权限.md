@@ -89,3 +89,11 @@ cd ~/Documents/分析/kaggle/QC
 git push -u "https://x-access-token:<新token>@github.com/YRT777/qc.git" main
 ```
 **⇒ 或者你把 token 换掉重贴，我直接推。**
+
+---
+
+## 更新（2026-12-06 14:55）：已推送成功
+
+**⇒ 权限更新后，推送完成，详见 doc 521。**
+**⇒ 仓库 https://github.com/YRT777/qc，1,738 个文件。**
+**⇒ 顺带处置了一次 `.git/config` 里的 token 泄漏。**
