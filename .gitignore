@@ -36,3 +36,9 @@ __pycache__/
 *.dylib
 *.a
 experiments/p6_sym/defuse2.jsonl
+
+# 2026-12-07 清理：虚拟环境与第三方仓库副本不进版本库
+experiments/venv_qt/
+experiments/huansuan/gen/dqi_source/
+experiments/**/work/
+experiments/**/out/
