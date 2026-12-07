@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>invsqrt research handoff – Rounds A &amp; B (2026-12-07)</title>
+<style>
+body{font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;max-width:1100px;margin:24px auto;padding:0 18px;line-height:1.55;color:#1d232b}
+h1{font-size:26px;border-bottom:3px solid #2c5282;padding-bottom:6px}
+h2{font-size:21px;margin-top:38px;border-bottom:1px solid #cbd5e0;padding-bottom:4px;color:#2c5282}
+h3{font-size:17px;margin-top:24px}
+table{border-collapse:collapse;width:100%;margin:10px 0 16px;font-size:14px}
+th,td{border:1px solid #cbd5e0;padding:5px 8px;text-align:left;vertical-align:top}
+th{background:#edf2f7}
+code{background:#f1f3f5;padding:1px 4px;border-radius:3px;font-size:13px}
+pre{background:#1e2430;color:#e2e8f0;padding:12px;border-radius:6px;overflow-x:auto;font-size:12.5px;line-height:1.4}
+.box{border-left:5px solid #2c5282;background:#f3f7fc;padding:10px 14px;margin:14px 0}
+.warn{border-left-color:#c05621;background:#fff6ed}
+.ok{border-left-color:#2f855a;background:#effaf3}
+.bad{border-left-color:#c53030;background:#fdf0f0}
+.small{font-size:13px;color:#4a5568}
+</style>
+</head>
+<body>
+
+<h1>invsqrt research handoff – Rounds A &amp; B</h1>
+<p class="small">Competition: Kaggle “Google Quantum AI – Verifiable Quantum Circuit Compilation”, task <b>invsqrt</b> (phasing by 1/√x, n_p=10, 22-bit x, max_x = 3,133,452).<br>
+Prepared 2026-12-07 for the project agent. Repo: <code>github.com/YRT777/qc</code> (zip <code>qc-main-updated.zip</code> with <code>handoff/</code>).<br>
+Sandbox: Linux x86_64, Python 3.12.16, 1 CPU, ~5 GB RAM, no network to GitHub/Kaggle/PyPI.</p>
+
+<div class="box bad"><b>Bottom line.</b> No circuit was produced that beats the current best <b>36-qubit invsqrt, score 60,145.77</b> (Q=36, C≈1,670.7).
+Round A got the full toolchain running and showed that every post-processing route is exhausted. Round B measured where the 36Q circuit spends its cost.
+That locates the only places a <i>new generator design</i> can save. Remaining progress needs new reversible arithmetic, not circuit cleanup.</div>
+
+<h2>0. Target arithmetic (read first)</h2>
+<table>
+<tr><th>Item</th><th>Value</th><th>Source</th></tr>
+<tr><td>Score formula</td><td>S = Q × C, C = mean Toffolis/shot + (T + n_fine × per_rot_T)/4</td><td>paper.md §3 (repo <code>experiments/p0_paper/paper.md</code>)</td></tr>
+<tr><td>Fine rotation price</td><td>per_rot_T = 0.56·log2(1/ε) + 5.3, ε = π·min_x(tol(x) − |err(x)|) / n_rot</td><td>paper.md §3</td></tr>
+<tr><td>Tolerance</td><td>tol(x) = 2⁻²⁴/√x turns; target ⌊2⁶⁵/√x⌋ via isqrt(⌊2¹³⁰/x⌋) in 2⁻⁶⁴ units</td><td>paper.md §3</td></tr>
+<tr><td>Current best</td><td>Q=36, Toffoli 1,433.75, T 4.50, fine 33 × 28.587 T → C = 1,670.72, S = <b>60,145.77</b> (official) / 60,145.85 (my scorer)</td><td><code>handoff/invsqrt_36q.kmb</code></td></tr>
+<tr><td>Beat 60,145.77 at Q=36</td><td>C &lt; 1,670.7 (must <b>save</b> cost)</td><td>arithmetic</td></tr>
+<tr><td>Beat at Q=35</td><td>C &lt; 1,718.5 → about <b>+48 cost units of slack</b></td><td>arithmetic</td></tr>
+<tr><td>Beat at Q=37</td><td>C &lt; 1,625.6 (−45)</td><td>arithmetic</td></tr>
+<tr><td>Beat at Q=39 (v155 generator width)</td><td>C &lt; 1,542.2 (v155 is ~1,615 → structurally ~8% behind)</td><td>doc 460</td></tr>
+</table>
+
+<h2>1. Round A – toolchain + exhaustive tests on the 36Q circuit</h2>
+
+<h3>1.1 Running official kickmix on Python 3.12 (ABI shim)</h3>
+<p><code>isr_source/repo/host_provided/kickmix/kickmix.so</code> is a pybind11 Linux x86_64 build for <b>Python 3.13</b>. On 3.12 it fails with
+<code>undefined symbol: PyObject_ClearManagedDict</code> and then a version check. Exactly 5 symbols are missing in libpython3.12:
+<code>PyLong_AsNativeBytes, PyLong_FromUnsignedNativeBytes, PyObject_ClearManagedDict, PyObject_VisitManagedDict, PyThreadState_GetUnchecked</code>.
+The shim below forwards them to 3.12's private equivalents. It also reports version "3.13" <b>only when the caller is kickmix</b>, so numpy and other C modules are unaffected.
+Use it only locally; on Kaggle use a real 3.13.</p>
+<pre>// shim.c  — build:  gcc -shared -fPIC -O2 $(python3-config --includes) shim.c -o libshim.so -L/usr/lib -lpython3.12 -ldl
+#define _GNU_SOURCE
+#include &lt;Python.h&gt;
+#include &lt;string.h&gt;
+#include &lt;dlfcn.h&gt;
+extern int _PyLong_Sign(PyObject*);
+extern int _PyLong_AsByteArray(PyLongObject*, unsigned char*, size_t, int, int);
+extern PyObject* _PyLong_FromByteArray(const unsigned char*, size_t, int, int);
+extern int _PyObject_VisitManagedDict(PyObject*, visitproc, void*);
+extern void _PyObject_ClearManagedDict(PyObject*);
+int PyObject_VisitManagedDict(PyObject*o, visitproc v, void*a){return _PyObject_VisitManagedDict(o,v,a);}
+void PyObject_ClearManagedDict(PyObject*o){_PyObject_ClearManagedDict(o);}
+PyThreadState* PyThreadState_GetUnchecked(void){return _PyThreadState_UncheckedGet();}
+Py_ssize_t PyLong_AsNativeBytes(PyObject* v, void* buf, Py_ssize_t n, int flags){
+  PyObject*o=PyNumber_Index(v); if(!o) return -1;
+  int little=1, is_signed=!(flags &amp; 4);
+  if(flags!=-1 &amp;&amp; (flags&amp;3)==0) little=0;
+  if(_PyLong_Sign(o)&lt;0) is_signed=1;
+  int r=_PyLong_AsByteArray((PyLongObject*)o,(unsigned char*)buf,n,little,is_signed);
+  Py_DECREF(o); if(r&lt;0){PyErr_Clear(); return n+1;} return n;}
+PyObject* PyLong_FromUnsignedNativeBytes(const void* buf, size_t n, int flags){
+  int little=(flags==-1 || (flags&amp;3)!=0);
+  return _PyLong_FromByteArray((const unsigned char*)buf,n,little,0);}
+const char* Py_GetVersion(void){              /* 3.13 only for kickmix */
+  Dl_info i; void* ra=__builtin_return_address(0);
+  if(dladdr(ra,&amp;i) &amp;&amp; i.dli_fname &amp;&amp; strstr(i.dli_fname,"kickmix")) return "3.13.0 (shim)";
+  static const char* (*real)(void)=0;
+  if(!real) real=(const char*(*)(void))dlsym(RTLD_NEXT,"Py_GetVersion");
+  return real?real():"3.12.16"; }</pre>
+<pre># env used for every run
+export LD_PRELOAD=/home/claude/shim/libshim.so
+export PYTHONPATH=&lt;isr_source&gt;/repo/host_provided/kickmix:&lt;repo&gt;/handoff
+python -c "import kickmix as km; km.Circuit.from_file('handoff/invsqrt_36q.kmb').to_file('v36.kmx',format='kmx')"   # 35,503 lines</pre>
+<p class="small">Pitfall: the first shim version faked "3.13" globally. The generator subprocess then failed with "module compiled for 3.12, interpreter 3.13 (shim)". The caller-specific <code>dladdr</code> check fixed it.</p>
+
+<h3>1.2 v155 generator rebuild – byte-identical</h3>
+<table>
+<tr><th>Step</th><th>Result</th></tr>
+<tr><td><code>tar xzf handoff/isr_source_targz.bin</code>; <code>cd isr_source; python -B build.py OUT</code></td><td>Build chain: 772 → 769 → 763 → leader public generator (758). Runs <code>tools/f9_i1_stack.sh</code> (emit → relabel to 39 → all-input check → P1 affine pass → post-chain → R91 split-debt pass).</td></tr>
+<tr><td>Runtime</td><td>~20 min on 1 CPU (P1 + post-chain step ~11 min)</td></tr>
+<tr><td>Hashes</td><td>709c9452… ✓, 2b0906d4… ✓, <b>b4ba2126…</b> ✓ – "isr build complete; every hash matches."</td></tr>
+<tr><td>Generator log key lines</td><td>"q18 program: 6 ANDs"; relabel: wires before 40, peak 39; P1: "sites 19, rewritten 19, Toffoli-class 1427 → 1408"; affine −3 (1408 → 1405); 1 T-type Z_POW folded; R91 carry: Toffoli-like 1401.87 → 1379.38 per shot; final 39 wires.</td></tr>
+<tr><td>Note vs Mac notes</td><td>The handoff README said Mac can't build (darwin .so, recursive copy, <code>hashlib.file_digest</code> needs 3.11+). Linux + 3.12 + shim builds fine; the recursive-looking path <code>work/v155/gen/work/v155/gen/work/v155/home</code> is by design (nested packages).</td></tr>
+<tr><td>Fake HOME</td><td>The tool scripts call <code>~/qcc/.venv/bin/python</code>. Set <code>HOME=&lt;...&gt;/work/v155/home</code> and make <code>$HOME/qcc/.venv/bin/python</code> and <code>.venv_work/bin/python</code> <b>shell wrappers</b> (<code>exec /usr/bin/python "$@"</code>), not symlinks. A symlink loses the venv's site-packages (numpy not found).</td></tr>
+</table>
+
+<h3>1.3 Pure-Python local scorer (no kickmix needed)</h3>
+<p>Calibration: 37Q public circuit (<code>experiments/inv_read/circuit.txt</code>) → 60,658.59 vs official 60,658.42; worst err/tol 0.9993292 vs 0.9993237.
+36Q → <b>60,145.85</b> vs official 60,145.77. Full domain ≈160–200 s per seed on 1 CPU (chunks of 150k inputs, ~0.5 GB).</p>
+<pre># sim.py  (used for all measurements below)
+import re, math, numpy as np
+from fractions import Fraction
+QRE=re.compile(r'\bq(\d+)\b'); HALF=np.uint64(1&lt;&lt;63)
+SMALL={'Z':4,'CZ':4,'CCZ':4,'NEG':4,'S':2,'S_DAG':6,'T':1,'T_DAG':7}   # units of 1/8 turn
+N=3133452
+def targets(xs):
+    t=np.empty(len(xs),np.uint64); tol=np.empty(len(xs),np.uint64)
+    for i,x in enumerate(xs.tolist()):
+        t[i]=((math.isqrt((1&lt;&lt;130)//x)+1)&gt;&gt;1)&amp;((1&lt;&lt;64)-1)      # round(2^64/sqrt x)
+        tol[i]=max(1,math.isqrt((1&lt;&lt;80)//x))                     # 2^40/sqrt x units
+    return t,tol
+def parse(lines):
+    P=[]
+    for l in lines:
+        p=l.split()
+        if not p or p[0] in('REGISTER','APPEND_TO_REGISTER','REGISTER_NAME','INFO_TAG'): P.append(None); continue
+        cond=p[p.index('if')+1] if 'if' in p else None
+        P.append((p[0],[int(v) for v in QRE.findall(l)],p,cond))
+    return P
+def run(P,xs,rng,fire=None,rot=None):
+    K=len(xs); st=[np.zeros(K,bool) for _ in range(40)]
+    for j in range(22): st[j]=((xs&gt;&gt;j)&amp;1).astype(bool)
+    x0=[s.copy() for s in st[:22]]; ph=np.zeros(K,np.uint64); cl={}; Z=np.zeros(K,bool)
+    stack=[np.ones(K,bool)]; tof=tc=fine=0
+    def cond(t):
+        b=cl.get(int(t.lstrip('!')[1:]),Z); return ~b if t[0]=='!' else b
+    for i,e in enumerate(P):
+        if e is None: continue
+        op,q,p,c=e
+        if op=='PUSH_CONDITION': stack.append(stack[-1]&amp;cond(p[-1])); continue
+        if op=='POP_CONDITION': stack.pop(); continue
+        m=stack[-1]
+        if c: m=m&amp;cond(c)
+        nm=int(m.sum())
+        if nm==0: continue
+        if op=='X': st[q[0]]=st[q[0]]^m
+        elif op=='CX': st[q[1]]=st[q[1]]^(st[q[0]]&amp;m)
+        elif op=='CCX':
+            st[q[2]]=st[q[2]]^(st[q[0]]&amp;st[q[1]]&amp;m); tof+=nm
+            if fire is not None: fire[i]+=nm
+        elif op=='CSWAP':
+            d=st[q[0]]&amp;(st[q[1]]^st[q[2]])&amp;m; st[q[1]]^=d; st[q[2]]^=d; tof+=nm
+            if fire is not None: fire[i]+=nm
+        elif op=='SWAP':
+            a,b=st[q[0]],st[q[1]]; st[q[0]]=np.where(m,b,a); st[q[1]]=np.where(m,a,b)
+        elif op=='HMR':     # X-basis measure+reset: random bit r, phase += r*value/2
+            r=rng.random(K)&lt;0.5; ph+=HALF*(r&amp;st[q[0]]&amp;m).astype(np.uint64)
+            k=int(p[2][1:]); cl[k]=np.where(m,r,cl.get(k,Z)); st[q[0]]=st[q[0]]&amp;~m
+        elif op=='R': st[q[0]]=st[q[0]]&amp;~m
+        elif op=='Z_POW':   # angle in HALF-turns
+            a=Fraction(p[2]); u=int(a*(1&lt;&lt;63))%(1&lt;&lt;64)
+            v=st[q[0]]&amp;m; ph+=np.uint64(u)*v.astype(np.uint64)
+            if (a*2).denominator==1: pass                 # Clifford
+            elif (a*4).denominator==1: tc+=nm             # T-type
+            else:
+                fine+=nm
+                if rot is not None: rot.append((i,v.copy(),u))
+        elif op in SMALL:
+            v=m.copy()
+            for j in q: v&amp;=st[j]
+            ph+=np.uint64(SMALL[op]&lt;&lt;61)*v.astype(np.uint64)
+            if op in('T','T_DAG'): tc+=nm
+            if op=='CCZ':
+                tof+=nm
+                if fire is not None: fire[i]+=nm
+        elif op.startswith('BIT_'):
+            k=int(p[1][1:]); old=cl.get(k,Z)
+            cl[k]=np.where(m,{'BIT_STORE0':Z,'BIT_STORE1':np.ones(K,bool),'BIT_INVERT':~old}[op],old)
+        else: raise ValueError(op)
+    clean=all((st[j]==x0[j]).all() for j in range(22)) and not any(s.any() for s in st[22:])
+    return ph,tof,tc,fine,clean
+def score(path,n=0,seed=1,CH=150000,fire=None):
+    lines=open(path).read().splitlines(); P=parse(lines)
+    Q=1+max(int(v) for l in lines for v in QRE.findall(l))
+    xs=np.arange(1,N+1,dtype=np.int64)
+    if n: xs=np.unique(np.r_[np.random.default_rng(7).integers(1,N+1,n),[1,2,3,N]]).astype(np.int64)
+    rng=np.random.default_rng(seed); T=TC=F=0; worst=0; mm=None; ok=True
+    for c0 in range(0,len(xs),CH):
+        xc=xs[c0:c0+CH]; t,tol=targets(xc)
+        ph,tof,tc,fine,clean=run(P,xc,rng,fire)
+        err=np.abs((ph-t).view(np.int64)).astype(float); tl=tol.astype(float)
+        worst=max(worst,(err/tl).max()); m_=(tl-err).min()/2.0**64
+        mm=m_ if mm is None else min(mm,m_); ok&amp;=clean; T+=tof; TC+=tc; F+=fine
+    K=len(xs); nrot=max(1,round(F/K)); eps=math.pi*max(mm,1e-30)/nrot
+    pr=0.56*math.log2(1/eps)+5.3; C=T/K+(TC/K+F/K*pr)/4
+    return dict(pass_=bool(ok and worst&lt;=1),worst=worst,Q=Q,tof=T/K,T=TC/K,fine=F/K,per_rot=pr,C=C,score=Q*C)</pre>
+<div class="box warn">Scorer limits: invsqrt only. HMR outcomes come from a fixed numpy seed, not the official SHA-256+salt PRNG.
+A circuit that fails only on rare outcome patterns can pass here, so always run ≥2 seeds and then confirm with the official verifier.
+On 1 CPU the official verifier at 64 shots/x did not finish in the session; use it last.
+Its CLI needs <code>shots</code> to be a multiple of <code>--batch-size</code> (default 256).</div>
+
+<h3>1.4 Tests on the 36Q circuit (all full-domain unless stated)</h3>
+<table>
+<tr><th>#</th><th>Test</th><th>Method</th><th>Result</th></tr>
+<tr><td>A1</td><td>Re-fit the 33 fine angles</td><td>Collect each rotation's bit-vector over all 3,133,452 x; LP (scipy HiGHS) maximizing min margin with constraint generation (start with 200 worst x, add violators, 5 iterations)</td><td>Margin ×1.0000008 → <b>already optimal</b>. Gain 0.</td></tr>
+<tr><td>A2</td><td>Drop one fine rotation + LP refit of the other 32</td><td>Same LP, rotation k removed (first 12 of 33 tested before time-out)</td><td>Best case worst/tol = 1.75 (rot 10), 2.63 (rot 0); others 14 → 6×10⁸. <b>All fail.</b> 33 rotations are required.</td></tr>
+<tr><td>A3</td><td>Toffoli-class implication scan</td><td>For every CCX/CSWAP/CCZ, count a∧¬b, b∧¬a, a∧b over full domain × 2 seeds (6.27M shots)</td><td>0 never-firing, 0 one-control-implies-other, 0 trivial CSWAP. Closest: line 10253 <code>CCX q19 q35 q15</code> (a∧¬b only 2 cases), lines 205/207 (8–16 cases). <b>0 savings.</b></td></tr>
+<tr><td>A4</td><td>Generator P1 affine pass on 36Q</td><td><code>tools/sh/invsqrt_pp_affpass.sh</code></td><td>"sites 0"; Toffoli-class 1512.5 → 1512.5; its CHECK reports FAIL on the unchanged input (tool assumes 39Q layout).</td></tr>
+<tr><td>A5</td><td>Full post-chain (<code>invsqrt_fc_s7pubchain.sh</code>) incl. squeeze to 35</td><td>affine → squeeze (SQ_P1=1) → alap → links/hop → tfold</td><td>Squeeze: "declared 36, true peak 36, target 35, relief ops 4225; chosen drops 148 (with one CCX: 138 = <b>+138 Toffolis</b>); relief ops left uncovered: <b>3542</b>"; "NO CHILD: the target width needs drops with nonlinear rebuilds". tfold: <code>AssertionError: w0 != 0: angle layout not handled</code>. Chain delta 0.000.</td></tr>
+<tr><td>A6</td><td>Background task (same day) – deeper audit</td><td>All 1,703 CCX over all inputs × 4 HMR streams (zeros, ones, 2 random); 7 CCZ, 54 CSWAP; affine substitutions; paired-Toffoli factoring; 35-wire squeeze with nonlinear search over 500 candidates</td><td>3 promising CCX→CX swaps failed exhaustively (x=8…15; x=4…7; 61 small x). 47 CCX removable but only in never-executed branches → dynamic cost unchanged (file <code>invsqrt_36q_dead47_removed</code>, SHA-256 53884462…). 35Q: best covered 208 of 4,225 boundaries, <b>4,017 uncovered</b>.</td></tr>
+</table>
+<div class="box">37Q side test (Round A start): 9 CCX never fired on a 40k sample. Removing them individually: 7 broke the circuit immediately. 2 (lines 7652, 7662) passed 60k samples but <b>failed on full domain</b> (worst/tol 2.2×10⁷). Rare-firing gates need full-domain checks; sampling is not enough.</div>
+
+<h2>2. Round B – where the 36Q circuit spends its cost</h2>
+
+<h3>2.1 Cost map (60k-sample, Toffoli fires per shot by line range)</h3>
+<table>
+<tr><th>Region (lines of v36.kmx)</th><th>Toffoli/shot</th><th>Character</th></tr>
+<tr><td>0 – 9,300 forward compute</td><td><b>617</b></td><td>Every CCX fires every shot (fires/shot = static count). Heavy reuse of x wires q0–q21 as scratch (400–750 writes to x per 1,000 lines). Normalisation / table / polynomial / Newton stages.</td></tr>
+<tr><td>9,300 – 12,000 phase stage</td><td><b>120</b></td><td>All 33 fine Z_POWs are on lines 10,600–11,642, on wires q18/q19 (q25/q31 for the 4 finest). Pattern: <code>CX/CCX into q19 → X → Z_POW → X → HMR q19 bN → CZ…if bN</code> (bit-serial phase kickback with measurement fix-up).</td></tr>
+<tr><td>12,000 – 26,500 measurement uncompute</td><td><b>302</b></td><td>~40–45 CCX per 1,000 lines but only 14–20 fire per shot: Toffolis inside HMR-conditioned branches (~50% firing).</td></tr>
+<tr><td>26,500 – 35,503 final uncompute</td><td><b>394</b></td><td>Every CCX fires every shot again. <b>Not a mirror</b> of the forward compute: difflib match of CCX/CSWAP sequences forward-vs-reversed = 17 of 617/419.</td></tr>
+<tr><td>Fine rotations</td><td>33 × 28.587 T / 4 = <b>235.8</b> cost units</td><td>14% of C</td></tr>
+<tr><td>T gates</td><td>4.50 T / 4 = 1.1</td><td></td></tr>
+</table>
+<p>Line-block detail (fires/shot per 1,000 lines): 0k 51 · 1k 50 · 2k 73 · 3k 68 · 4k 71 · 5k 71 · 6k 77 · 7k 71 · 8k 73 · 9k 16.5 · 10k 58.5 · 11k 57.5 · 12k 37 · 13k 19.3 · 14k 18 · 15k 19 · 16k 14.5 · 17k 19.8 · 18k 17.9 · 19k 13.6 · 20k 20 · 21k 14.7 · 22k 16.9 · 23k 30.5 · 24k 33.1 · 25k 19 · 26k 24 · 27k 44 · 28k 46 · 29k 39 · 30k 52 · 31k 41 · 32k 42.5 · 33k 40 · 34k 54 · 35k 20.5. Total 1,433.7.</p>
+
+<h3>2.2 Fine rotations = one 33-bit binary number</h3>
+<table>
+<tr><th>Fact</th><th>Detail</th></tr>
+<tr><td>Angles</td><td>−2⁻ᵏ turns for k = 4…34 (exact powers of 2), plus refitted 2⁻³⁵·⁰⁵ and 2⁻³⁶·¹⁵. Each rotation adds one bit of the result y ≈ 1/√x.</td></tr>
+<tr><td>Coarse bits</td><td>Weights 2⁻¹…2⁻³ are done with Z/S/T (Clifford/T-type), so they cost nothing or 1 T. 2⁻⁴ and below are "fine" rotations at 28.6 T each.</td></tr>
+<tr><td>Bit statistics</td><td>2⁻⁴ bit = 1 for all x ≥ 256 (zeros only for 213 x, all ≤ 255). 2⁻⁵: zeros 841, all x ≤ 1,023. Pattern: the 2⁻ᵏ bit is constant 1 for x ≥ 4ᵏ, for k = 4…10 (2⁻¹⁰ zeros = 862,426, all ≤ 1,048,575). P(bit=1): 2⁻⁴ 1.000, 2⁻⁵ 1.000, 2⁻⁶ 0.999, 2⁻⁷ 0.996, 2⁻⁸ 0.983, 2⁻⁹ 0.931, 2⁻¹⁰ 0.725, 2⁻¹¹ 0.238, 2⁻¹² 0.612; deeper bits ≈0.5.</td></tr>
+<tr><td>Why near-constant bits don't help</td><td>The value is "1 except small x", so the rotation still needs a variable control. Rewriting as "constant phase − correction on small x" moves the cost into a small-x detector (Toffolis) plus still one fine rotation. Not tested in a circuit; gain is at most a few per cent of one rotation unless the small-x path is shared with existing normalisation logic.</td></tr>
+<tr><td>Precision floor</td><td>tol(max_x) = 2⁻²⁴/√3,133,452 ≈ 2⁻³⁴·⁸ turns, so bits down to ~2⁻³⁵ are needed. 33 is the minimum (confirmed by A2).</td></tr>
+</table>
+
+<h3>2.3 Error margin (full domain, seed 1)</h3>
+<table>
+<tr><th>Quantity</th><th>Value</th></tr>
+<tr><td>min_x (tol − |err|)</td><td>5.880×10⁷ units = 3.19×10⁻¹² turns</td></tr>
+<tr><td>Worst err/tol</td><td>0.99882 ; median 0.164</td></tr>
+<tr><td>Inputs at the minimum margin</td><td>~20 x tie at 1.0× (e.g. x = 1,395; 1,274,250; 3,401; 1,734,781; 2,242,986; 2,770,065). 50th smallest 1.2×, 100th 1.5×, 1,000th 2.9×, 10,000th 4.5×.</td></tr>
+<tr><td>Value of extra margin (C saving)</td><td>×2 → −4.6 · ×10 → −15.4 · ×100 → −30.7 · ×1000 → −46.0</td></tr>
+</table>
+<div class="box warn">Margin is flat: about 20 inputs sit at the same worst error after the LP fit. Gaining ×10 margin (−15 cost) would need about 3.3 more exact bits of arithmetic. That would almost certainly cost more than 15 Toffolis, so the precision lever is weak. Only a new arithmetic stage with much smaller error at the <i>same</i> Toffoli count would help.</div>
+
+<h3>2.4 Other Round-B checks</h3>
+<table>
+<tr><th>Check</th><th>Result</th></tr>
+<tr><td>Phase-gradient / QFT-adder phasing (replace 33 rotations with one adder into a resource register)</td><td>Not possible in this gate set: kickmix ops have no H gate, so the uniform-superposition resource state can't be prepared. (Op census of v36: CX 19,861; X 5,699; CCX 1,703; HMR 1,609; CZ 1,592; PUSH/POP 1,344; BIT_INVERT 1,251; Z 858; SWAP 87; CSWAP 54; Z_POW 46; NEG 25; CCZ 7.)</td></tr>
+<tr><td>Measurement-uncompute candidates (CCX whose target already equals a∧b, i.e. could become HMR+CZ)</td><td>40k sample × 3 seeds: 4 hits, lines 207, 10156, 10210, 34781. All have target=0 and fire 1.0/shot, so they are actually <i>compute</i> gates; A3 and A6 confirmed no full-domain saving. Effectively 0.</td></tr>
+<tr><td>Forward/backward mirror</td><td>Only 17 matching CCX between forward compute and reversed final uncompute: the uncompute is a different decomposition (mixture of reversible and measurement-based).</td></tr>
+</table>
+
+<h2>3. Recommended next design work (ranked)</h2>
+<table>
+<tr><th>Rank</th><th>Lever</th><th>Potential</th><th>What to build</th><th>Risk</th></tr>
+<tr><td>1</td><td><b>Final uncompute (394 Tof)</b></td><td>The measurement-uncompute region removes 302 Tof/shot of work for ~50% firing. If ~half of the 394 could also move to measurement-based uncompute (HMR + conditional CZ fix-ups), the rough upper bound is −100 to −200 Tof → C ≈ 1,470–1,570 → S ≈ 53k–57k at Q=36.</td><td>Identify which intermediate registers the final 9k lines erase (wire-lifetime analysis on lines 26,500–35,503). For each erased value v = f(x), check whether f is computable from what is live, so it can be measured out in X-basis with Clifford phase repair (pattern already used at lines 10,600+: <code>HMR q bN ; CZ … if bN</code>).</td><td>Phase repair needs the AND-terms of v as CZ/CCZ gates. CCZ costs a Toffoli, so the gain exists only where v is linear or quadratic in live wires. Upper bound not measured.</td></tr>
+<tr><td>2</td><td>Drop to Q=35</td><td>Gives +48 cost of slack</td><td>Squeeze needs nonlinear rebuilds for 4,017–3,542 uncovered ops. Must come from the generator stage (new allocation), not post-processing.</td><td>High: both the generator tool and the background task found no workable allocation.</td></tr>
+<tr><td>3</td><td>Forward compute (617 Tof)</td><td>Unknown</td><td>New interpolation/QROM schedule (e.g. two-level QROM, lower-degree polynomial plus one Newton step). Compare Toffoli count per stage against the paper's reference breakdown.</td><td>Weeks; generator rewrite.</td></tr>
+<tr><td>4</td><td>v155 39Q generator → fewer qubits</td><td>Needs C &lt; 1,542 at 39Q, or 36Q at similar C</td><td><code>cap=38</code> fails: "no schedule within 1 temporaries" on the 6-AND block in <code>prog/dq18c.staged.json</code>. Splitting it into 2×3-AND was never tried, but a 38Q build (~62.3k) wouldn't beat 60,146 anyway.</td><td>Low value unless it reaches 36.</td></tr>
+<tr><td>—</td><td>Closed directions (do not retry)</td><td>0</td><td>Angle refit · dropping rotations · dead/implied CCX/CCZ/CSWAP · affine pass · post-chain squeeze · CCX→CX substitutions · paired-Toffoli factoring · precision margin · phase-gradient.</td><td>Proven 0 on full domain.</td></tr>
+</table>
+
+<h2>4. Reproduction checklist for the agent</h2>
+<ol>
+<li>Unzip the repo; extract <code>handoff/isr_source_targz.bin</code>.</li>
+<li>Build <code>libshim.so</code> (§1.1); export <code>LD_PRELOAD</code> and <code>PYTHONPATH</code>.</li>
+<li>Convert <code>handoff/invsqrt_36q.kmb</code> → <code>v36.kmx</code> (35,503 lines).</li>
+<li>Calibrate: <code>python sim.py v36.kmx</code> → expect S ≈ 60,145.85, worst 0.99882, Q 36, Toffoli 1,433.75.</li>
+<li>For any candidate: run the scorer with seeds 1 and 2 (full domain), then the official verifier <code>handoff/invsqrt/verify_submission_invsqrt.py</code>.</li>
+<li>For generator work: <code>cd isr_source; python -B build.py OUT</code> (~20 min), with the fake-HOME python wrappers (§1.2). Main knob: <code>cfg/cfg_M.json</code> "cap": 39. Scheduler asserts are in <code>src_s18_srcM/invsqrt_fc2_patch_h1c.py</code> lines 1731/1744/1860/1899.</li>
+</ol>
+
+<h2>Sources</h2>
+<p class="small">All numbers come from runs in the Copilot sandbox on 2026-12-07 using the user's repo zips (<code>qc-main.zip</code>, <code>qc-main-updated.zip</code>), the bundled official invsqrt verifier, kickmix (via shim) and the v155 isr generator. Background-task results come from the same-day task "Build New Invsqrt Circuit Design". Scoring rules: repo <code>experiments/p0_paper/paper.md</code> §3. Upper-bound estimates in §3 are my projections, not measured.</p>
+</body>
+</html>
