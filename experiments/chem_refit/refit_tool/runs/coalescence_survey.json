@@ -1,0 +1,113 @@
+{
+  "baseline": {
+    "error_1": 14.942750302199192,
+    "error_2": 3.339099693022827,
+    "Lambda": 354.4184748386915,
+    "E_SOS": -22272.855978971587,
+    "E_gap": 132.58262897158784,
+    "lambda_eff": 276.4078739750567,
+    "gap_in_domain": true
+  },
+  "trials": [
+    {
+      "C": 59,
+      "metrics": {
+        "error_1": 14.942750302199189,
+        "error_2": 3.3393260746184437,
+        "Lambda": 354.330000416341,
+        "E_SOS": -22272.855978971587,
+        "E_gap": 132.58262897158784,
+        "lambda_eff": 276.36543281023205,
+        "gap_in_domain": true
+      },
+      "invariants": {
+        "one_body_coefficient_max_drift": 1.3322676295501878e-15,
+        "offset_norm2_max_drift": 2.842170943040401e-14,
+        "lambda_eff_nonincreasing": true
+      },
+      "heuristic": {
+        "outer_state_prep_toffoli": 367,
+        "inner_state_prep_toffoli": 5207,
+        "givens_rotations_toffoli": 2250,
+        "outer_state_prep_persistent_qubits": 42,
+        "outer_state_prep_temporary_qubits": 96,
+        "outer_state_prep_qubits": 138,
+        "inner_state_prep_persistent_qubits": 44,
+        "inner_state_prep_temporary_qubits": 304,
+        "inner_state_prep_qubits": 348,
+        "persistent_qubits": 86,
+        "temporary_qubits": 304,
+        "toffoli": 7824,
+        "qubits": 390
+      },
+      "merges": [
+        {
+          "pair": [
+            42,
+            43
+          ],
+          "discarded_X_norm2": 0.005757938330128047,
+          "predicted_e2_squared": 11.149714890232053
+        },
+        {
+          "pair": [
+            50,
+            52
+          ],
+          "discarded_X_norm2": 0.0070305257235735085,
+          "predicted_e2_squared": 11.149864459469132
+        },
+        {
+          "pair": [
+            16,
+            58
+          ],
+          "discarded_X_norm2": 0.011099449330060636,
+          "predicted_e2_squared": 11.150109095343042
+        },
+        {
+          "pair": [
+            24,
+            28
+          ],
+          "discarded_X_norm2": 0.007479430857637845,
+          "predicted_e2_squared": 11.150196858338965
+        },
+        {
+          "pair": [
+            15,
+            55
+          ],
+          "discarded_X_norm2": 0.005103401655428108,
+          "predicted_e2_squared": 11.150286958757722
+        },
+        {
+          "pair": [
+            23,
+            41
+          ],
+          "discarded_X_norm2": 0.012800981784738038,
+          "predicted_e2_squared": 11.15050902807878
+        },
+        {
+          "pair": [
+            4,
+            44
+          ],
+          "discarded_X_norm2": 0.008545003559235024,
+          "predicted_e2_squared": 11.150881990593687
+        },
+        {
+          "pair": [
+            30,
+            37
+          ],
+          "discarded_X_norm2": 0.011099639104060163,
+          "predicted_e2_squared": 11.151098632667404
+        }
+      ],
+      "residual_e2_gpu": 3.3393260746229303,
+      "wall_seconds": 2.3740439414978027
+    }
+  ]
+}
