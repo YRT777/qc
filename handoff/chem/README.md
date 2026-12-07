@@ -33,3 +33,15 @@ python3 dfthcsos/verify_submission_dfthcsos.py <提交目录> --circuits circuit
 .py 之外还有 .npz（fixed_shifts），本地有 122 MB 那份的伴生文件；
 若检查器报缺 npz，告诉我，我单独补。
 ```
+
+## 8.55x 本体（2026-12-07 补）
+
+```
+refit_855x/circuits/angle_k_*.kmb    19 个电路，6.6 MB
+refit_855x/submission.npz            1.4 MB
+FeMoCo76o113e.fixed_shifts.npz       （与 dfthcsos/ 同级）
+```
+
+**⇒ 这三样之前被 `.gitignore` 挡住，只在本机。现在补进来了。**
+**⇒ 对应证书在 `experiments/chem_refit/toolkit/certificates/`，编译器和 refit 工具在 `toolkit/compiler/`，都在 git 里。**
+**⇒ 8.55x 件的数：T=19,520，Q=423，λ_eff=47.4993，score = 423 × 19,520 × 47.4993 = 392,199,820。**
