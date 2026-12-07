@@ -1,0 +1,22 @@
+# Research log – checkpoint 01 (2026-12-07)
+
+Target: beat invsqrt 36Q, official score 60,145.77 (Q=36, C=1,670.7).
+Machine: user laptop, Windows 11, i7-1365U, 12 threads, Python 3.14.7, numpy 2.5.4, kickmix (PyPI) ok.
+
+| Step | Script | Result | Conclusion |
+|---|---|---|---|
+| M0 | m0_check.py | full domain x 2 seeds in 62 s; SCORE 60,146.04, PASS, worst 0.99882 | scorer calibrated (official 60,145.77) |
+| M1 | m1_measure_early.py | 0 sites: no ancilla is erased by a Toffoli after its last read | measure-instead-of-uncompute on ancillas: CLOSED |
+| M1b | m1b_diag.py | ~1,500 of 1,434 Tof/shot write ancillas that are later cleared by HMR (free); only ~57 Tof write x in final stage | circuit already uses measurement uncompute everywhere |
+| M2a | m2a_registers.py | from line 9300 to 35000 all 22 x-wires are overwritten; at 26500: 22 x + 8 ancillas live, all x-only functions; final stage runs in fill/clear waves | final stage = turn transformed x back into x |
+| M2b | m2b_match.py | s bits kept in q32,q33,q28,q26 whole time; xnorm only partly visible at 34000; most values at 26500+ are new | final stage is not "undo the shift"; shift undo itself is cheap (20.5 Tof, lines 35000-35500) |
+| M2c | m2c_mirror.py | 26500-34000: only ~8 of ~30 wires match ANY forward line; 34100-34800 partially matches forward 1500->900 (~39 Tof vs ~30 forward) | final stage is its own algorithm, not a mirror: reverse-forward route CLOSED (<=~10 Tof slack, unreliable) |
+| M2d | m2d_waves.py | wave boundary bug (single 394-Tof wave) | superseded by M2e |
+| M2e | m2e_waves2.py | 44 waves, each 5-20 Tof (mostly 7-11), changing 8-31 wires; add/sub hypothesis hit rate ~0 everywhere; very regular period 27925-29600 (175 lines, 8.0 Tof, ancillas 7->14->7) | waves are NOT plain adders and each costs LESS than a textbook add over the wires it changes: per-wave cheaper arithmetic CLOSED |
+
+## State after checkpoint 01
+- Every local lever on the 36Q circuit is closed with full-domain evidence (Round A/B + this checkpoint).
+- The final stage (394 Tof) is ~44 cheap steps (~9 Tof each). Saving needs FEWER steps = algorithm change.
+- Open question for a redesign: 44 waves ~ 2 x 22 (x width). Is the final stage a bit-serial loop over x bits
+  (e.g. recovering x from y and s bit by bit)? If yes, a different restore method (keep a copy, or restore x
+  from x_norm with a controlled shift ~ 22 x 4 Tof) could replace it - but this costs qubits (a copy) at Q=36.
