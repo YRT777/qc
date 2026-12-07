@@ -16,8 +16,8 @@ invsqrt.kmb         sample_submission 那版（Q=260 T=7,735），只作格式�
 
 ```
 kickmix 的 .so        本机编的是 darwin.so，Linux 跑不了；Linux 版从 PyPI 装
-isr_source_targz.bin  本地从来没有过，要从 Kaggle 数据集
-                      dziyanavalenta/q2026-v155-isr-generator 下（约 2.1 MB）
+isr_source_targz.bin  ← 已补，见下（2.1 MB，来自 Kaggle 数据集
+                      dziyanavalenta/q2026-v155-isr-generator）
 dfthcsos 的 FCIDUMP   122 MB，只有 chem 题用
 36 线 invsqrt 原件    本地没有；v50 目录也已不在（submissions 只到 v43）
 ```
@@ -36,3 +36,21 @@ python3 handoff/invsqrt/verify_submission_invsqrt.py <电路> --format kmx
 ```
 
 **⇒ dqi 那版已在本机实测：前沿件 PASS，score 3.602e11，单门扰动可抓（0.266 vs 阈值 0.0625）。**
+
+
+## isr_source_targz.bin（2026-12-07 补）
+
+**⇒ 从 Kaggle 数据集 `dziyanavalenta/q2026-v155-isr-generator` 下载，2.1 MB。**
+**⇒ 解开是 7.5 MB 的 tar.gz，里面是 v155 isr 的完整生成器源码（isr_source/repo/...）。**
+
+### 本机试过，建不出来
+
+```
+① 包里的 host_provided/kickmix/kickmix.so 是 Linux x86_64 版，macOS 加载不了
+② 换成 macOS 版之后，build_only.py 会无限递归复制自己：
+   work/official_a/gen/work/official_a/gen/... 直到路径过长
+③ build.py 还用了 hashlib.file_digest（Python 3.11+），本机 3.10 没有
+```
+
+**⇒ 结论：这个包要在 Linux x86_64 + Python 3.11+ 的环境里建，也就是原来那个沙盒。**
+**⇒ macOS 上只能读源码，建不出 kmb。**
