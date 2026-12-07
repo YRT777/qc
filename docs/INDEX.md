@@ -562,3 +562,4 @@
 | [538](538_36线invsqrt五条路全试过_都是否.md) | **36 线 invsqrt：五条路全试过，都是否** | baseline = handoff/invsqrt_36q.kmb（官方验证器 PASS，score 60,145.77，Q=36，T=1,764） |
 | [540](540_研究日志_checkpoint01_2026-12-07.md) | **Research log – checkpoint 01 (2026** | Target: beat invsqrt 36Q, official score 60,145.77 (Q=36, C=1,670.7). |
 | [541](541_仓库整理与化学交接包_文件从1787降到1297.md) | **仓库整理与化学交接包：文件从 1,787 降到 1,297** | experiments/venv_qt/lib              242 个文件   ← 一个虚拟环境被提交进来了 |
+| [543](543_chem形状扫描的表是循环论证.md) | **chem 形状扫描那张表，是循环论证** | baseline = 8.55x 件（T=19,520，Q=423，λ_eff=47.4993，score 392,199,880） |
