@@ -1,5 +1,0 @@
-work/
-inputs/
-!inputs/pinned_sources/
-!inputs/pinned_sources/*.py
-__pycache__/
