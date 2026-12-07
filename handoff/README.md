@@ -9,7 +9,8 @@
 invsqrt/            官方 invsqrt 验证器（Python，44 KB）
 dqi/                官方 dqi 验证器（Python，60 KB）
 LICENSE.txt         官方包许可证
-invsqrt.kmb         sample_submission 那版（Q=260 T=7,735），只作格式样例，不是最优件
+invsqrt.kmb         sample_submission 那版（Q=260 T=7,735），只作格式样例
+invsqrt_36q.kmb     36 线那版（Q=36，官方验证器 PASS，score 60,145.77）← 这就是要改的那个
 ```
 
 ## 没有什么，以及为什么
@@ -22,11 +23,13 @@ dfthcsos 的 FCIDUMP   122 MB，只有 chem 题用
 36 线 invsqrt 原件    本地没有；v50 目录也已不在（submissions 只到 v43）
 ```
 
-## 36 线那件事
+## 36 线那件事（已解决）
 
-**⇒ 文档里记的 Q=36 / T=1,762 那份，本地找不到对应文件。**
-**⇒ 当时是从临时目录转出来的，临时目录已清。**
-**⇒ 所以不要指望从仓库里拿到「v50 用的那份」，得从 Kaggle 提交记录里重新下。**
+**⇒ 从 `konradbhopenottaken/qcc-best-task-merge-lb-33-31051` 的 kernel output 里拉的。**
+**⇒ `kaggle kernels output <ref> -p <dir>`，144 MB 的 submission.zip 里取 `invsqrt.kmb`，301 KB。**
+**⇒ 本地官方验证器复验：PASS，score 60,145.77，Q=36，T=1,764。**
+
+**⇒ 注意：文档里记的 60,566.5 是旧版，这份是更新的，已经到 60,145.77。****
 
 ## 怎么用
 
