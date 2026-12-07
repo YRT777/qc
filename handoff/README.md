@@ -11,6 +11,7 @@ dqi/                官方 dqi 验证器（Python，60 KB）
 LICENSE.txt         官方包许可证
 invsqrt.kmb         sample_submission 那版（Q=260 T=7,735），只作格式样例
 invsqrt_36q.kmb     36 线那版（Q=36，官方验证器 PASS，score 60,145.77）← 这就是要改的那个
+chem/               dfthcsos 检查器 + FCIDUMP.gz + 10 个样例电路（59 MB）
 ```
 
 ## 没有什么，以及为什么
