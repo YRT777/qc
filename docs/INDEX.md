@@ -573,3 +573,7 @@
 | [551](551_秩下界43验实了_但自研停的理由要改.md) | **秩下界 43 验实了，但自研停的理由要改** | baseline = 8.55x 证书 plan_0.json（185 项，重建张量 (85,15,28)） |
 | [553](553_我551那条批评错了_认.md) | **我 551 那条批评错了，认** | baseline = 8.55x 证书 plan_0.json（185 项 / 370 factor） |
 | [554](554_公众R9件已入handoff_今早成本模型记录.md) | **公众 R9 件已入 handoff，今早那份成本模型记下来** | baseline = handoff/chem/public_r9/（Q=405，T=12,872，score 244,309,441，本地 PASS） |
+| [555](555_Research_log_–_checkpoint_03__chemistry_on_the_public_R9_file_(2026-12-08).md) | **Research log – checkpoint 03: chem** | Input: qc-main2.zip, handoff/chem/public_r9 (goodpjw2008, R9 B127 C45 brot7, 15 circuits). |
+| [556](556_Research_log_–_checkpoint_04__chemistry_loaders_(2026-12-08).md) | **Research log – checkpoint 04: chem** | Input: qc-main3.zip (adds handoff/chem/goodpjw_src = goodpjw2008 "Past the One-Norm Kink"  |
+| [557](557_Research_log_–_checkpoint_05__why_5_chem_loaders_cost_40_Toffolis_more_(2026-12-08).md) | **Research log – checkpoint 05: why ** | Input: qc-main4.zip (adds handoff/chem/loader_sources: maoxin123 notebooks 224 and 4022). |
+| [558](558_今天三份checkpoint的核验_plus两份的来源找到了.md) | **今天三份 checkpoint 核验，两条纠错我验过了** | baseline = 公众 chem public_r9（Q=405 T=12,872 score 244,309,441）与 checkpoint 05 的成本模型 |
