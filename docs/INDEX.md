@@ -572,3 +572,4 @@
 | [550](550_公众chem已经是R9_brot7_我们差60%.md) | **公众 chem 已经是 R=9 / brot=7：score 244** | baseline = goodpjw2008 的公开件（Q=405，T=12,872，score 244,309,441，本地官方验证器 PASS） |
 | [551](551_秩下界43验实了_但自研停的理由要改.md) | **秩下界 43 验实了，但自研停的理由要改** | baseline = 8.55x 证书 plan_0.json（185 项，重建张量 (85,15,28)） |
 | [553](553_我551那条批评错了_认.md) | **我 551 那条批评错了，认** | baseline = 8.55x 证书 plan_0.json（185 项 / 370 factor） |
+| [554](554_公众R9件已入handoff_今早成本模型记录.md) | **公众 R9 件已入 handoff，今早那份成本模型记下来** | baseline = handoff/chem/public_r9/（Q=405，T=12,872，score 244,309,441，本地 PASS） |
