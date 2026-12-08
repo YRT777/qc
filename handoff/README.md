@@ -12,6 +12,8 @@ LICENSE.txt         官方包许可证
 invsqrt.kmb         sample_submission 那版（Q=260 T=7,735），只作格式样例
 invsqrt_36q.kmb     36 线那版（Q=36，官方验证器 PASS，score 60,145.77）← 这就是要改的那个
 chem/               dfthcsos 检查器 + FCIDUMP.gz + 10 个样例电路（59 MB）
+chem/public_r9/     公众 chem 件本体（R9/B127/C45/brot7，15 电路，PASS 244.3M，7 MB）
+chem/refit_855x/    我们自研的 8.55x 件（R10/C59/brot8，19 电路，392.2M，8 MB）
 ```
 
 ## 没有什么，以及为什么
